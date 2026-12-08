@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // counteralgorithm for code — your GitHub, read backwards.
-//   npx github:parang1928-code/counteralgorithm <github-username>
+//   npx github:parang1928-code/counter-algorithm <github-username>
 // Reads the languages you actually write, places them on a map of languages,
 // and recommends well-loved repos from the far side of that map. Zero dependencies.
 // Set GITHUB_TOKEN to lift GitHub's anonymous rate limit (60 requests an hour).
@@ -23,7 +23,7 @@ export const LANGS = [
 
 let TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 async function gh(path) {
-  let r = await fetch(`https://api.github.com${path}`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'counteralgorithm-cli', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) } });
+  let r = await fetch(`https://api.github.com${path}`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'counter-algorithm-cli', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) } });
   if (r.status === 401 && TOKEN) { TOKEN = null; return gh(path); }   // a stale token should not block a public read
   if (r.status === 404) throw new Error('No such GitHub user.');
   if (r.status === 403 || r.status === 429) throw new Error('GitHub rate limit reached. Set GITHUB_TOKEN, or try again within the hour.');
@@ -59,7 +59,7 @@ async function main() {
   if (!user || user.startsWith('-')) {
     console.log(`counteralgorithm for code — your GitHub, read backwards
 
-  usage   counteralgorithm <github-username>
+  usage   counter-algorithm <github-username>
 
   Reads the languages in your public repos, finds the languages farthest from
   them on a map (metal ↔ user, science ↔ product), and shows well-loved,
@@ -86,7 +86,7 @@ async function main() {
       for (const r of items) console.log(`    ${b(r.full_name)} ${dim(`★ ${r.stargazers_count.toLocaleString('en-US')}`)}\n    ${dim(r.description.slice(0, 96))}\n    ${dim(r.html_url)}\n`);
     }
     console.log(dim('  Run it again: it never gives the same answer twice.\n'));
-  } catch (e) { console.error(`counteralgorithm: ${e.message}`); process.exit(1); }
+  } catch (e) { console.error(`counter-algorithm: ${e.message}`); process.exit(1); }
 }
 // run when started as a command (npx links the bin, so compare real paths), not when imported by the tests
 const isMain = (() => { try { return realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } })();

@@ -24,8 +24,10 @@ async function wiki(lang, term) {
     .filter((p) => p.thumbnail && p.thumbnail.width >= 360 && !/\.svg/i.test(p.thumbnail.source) && (p.extract || '').length > 60 && !/목록|List of|동음이의|disambiguation/i.test(p.title))
     .map((p) => ({ id: `w:${lang}:${p.pageid}`, k: 'wiki', title: p.title, text: clip(p.extract, 360), img: p.thumbnail.source, w: p.thumbnail.width, h: p.thumbnail.height, url: p.fullurl, src: 'Wikipedia · CC BY-SA' }));
 }
+// the alive-only annotation exists for animals; plants and fungi never carry it, so filtering them would empty the feed
+const ALIVE = (taxon) => ([47126, 47170].includes(+taxon) ? '' : '&term_id=17&term_value_id=18');
 async function nat(lang, taxon, page) {
-  const u = `https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa&term_id=17&term_value_id=18&taxon_id=${taxon}&per_page=40&page=${page}&locale=${lang}&order_by=votes`;
+  const u = `https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa${ALIVE(taxon)}&taxon_id=${taxon}&per_page=40&page=${page}&locale=${lang}&order_by=votes`;
   const j = await json(u); await sleep(1100);
   return (j?.results || []).filter((o) => o.photos?.[0] && o.taxon).map((o) => {
     const ph = o.photos[0], d = ph.original_dimensions || {};

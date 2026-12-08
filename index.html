@@ -194,7 +194,15 @@ const loved = () => D.filter((d) => S.likes.includes(d.id));
 const near = (d) => E.nearest(d, loved());
 const opposite = (d) => E.opposite(d, loved());
 let MAXD = 1;
-const pickDomain = () => E.draw(E.weights(D, S.likes, S.pen));
+// no field twice in a row, and the last few fields rest for a while, so the far side stays varied
+const RECENT = [];
+const pickDomain = () => {
+  const rest = Object.fromEntries(RECENT.map((id, i) => [id, i === RECENT.length - 1 ? 0.02 : 0.25]));
+  const pen = Object.fromEntries(D.map((d) => [d.id, (S.pen[d.id] ?? 1) * (rest[d.id] ?? 1)]));
+  const d = E.draw(E.weights(D, S.likes, pen));
+  if (d) { RECENT.push(d.id); if (RECENT.length > 4) RECENT.shift(); }
+  return d;
+};
 const km = E.km;
 const home = () => C.find((c) => c.g === S.country) || C[0];
 let FAR = null;  // fixed per session so the stories row does not reshuffle while you scroll

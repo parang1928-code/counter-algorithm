@@ -207,7 +207,7 @@ const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Er
 async function live(d){
   try {
     if (d.src.i) {
-      const j = await getJSON(`https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa&term_id=17&term_value_id=18&taxon_id=${pick(d.src.i)}&per_page=30&page=${1 + Math.floor(Math.random() * 30)}&locale=${WL}&order_by=votes`);
+      const j = await getJSON(`https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa${['plants', 'fungi'].includes(d.id) ? '' : '&term_id=17&term_value_id=18'}&taxon_id=${pick(d.src.i)}&per_page=30&page=${1 + Math.floor(Math.random() * 30)}&locale=${WL}&order_by=votes`);
       return j.results.filter((o) => o.photos?.[0] && o.taxon).map((o) => { const ph = o.photos[0], z = ph.original_dimensions || {}; return { id:`n:${o.id}`, k:'nat', title:o.taxon.preferred_common_name || o.taxon.name, sub:o.taxon.name, place:(o.place_guess || '').split(',').slice(-2).join(',').trim(), date:o.observed_on, img:ph.url.replace('square', 'large'), w:z.width || 1, h:z.height || 1, url:o.uri, src:`iNaturalist · ${ph.attribution}` }; });
     }
     if (d.src.w) {

@@ -96,12 +96,12 @@ async function events() {
 
 const pools = { ko: { items: {}, world: {} }, en: { items: {}, world: {} } };
 for (const d of cfg.domains) {
-  for (const lang of ['ko', 'en']) {
+  for (const lang of ['en', 'ko']) {   // English first: space photos are built once in English and reused
     let list = [];
     if (d.src.w) for (const t of d.src.w[lang]) list.push(...await wiki(lang, t));
     else if (d.src.i) for (const t of d.src.i) for (const p of [1, 2]) list.push(...await nat(lang, t, p + Math.floor(Math.random() * 8)));
     else if (d.src.n && lang === 'en') for (const t of d.src.n) list.push(...await nasa(t));
-    else if (d.src.n) list = pools.en.items[d.id];
+    else if (d.src.n) list = pools.en.items[d.id] || [];
     const uniq = new Map(list.map((x) => [x.id, x]));
     pools[lang].items[d.id] = [...uniq.values()].slice(0, 80);
     console.log(lang, d.id, pools[lang].items[d.id].length);

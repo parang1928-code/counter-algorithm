@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COUNTER∀LGORITHM</title>
+<meta name="description" content="Cross out what you love. We will never show it to you.">
+<meta property="og:title" content="COUNTER∀LGORITHM">
+<meta property="og:description" content="Cross out what you love. We will never show it to you.">
+<meta property="og:image" content="https://parang1928-code.github.io/counteralgorithm/logo.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<style>
+:root{--y:#FFE800;--p:#FF48B0;--m:#5CF2C4;--fg:#F5F5F5;--mute:#A8A8A8;--dim:#737373;--line:#262626;
+  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{min-height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{max-width:470px;margin:0 auto;min-height:100svh}
+
+/* header */
+header{position:sticky;top:0;z-index:20;height:58px;padding:0 12px 0 14px;padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mark{display:flex;align-items:center;gap:8px}
+.mark svg{width:26px;height:26px;color:var(--y)}
+.mark b{font-weight:850;font-size:18px;letter-spacing:-.01em;line-height:1}
+.mark b span{color:var(--y)}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.ib svg{width:24px;height:24px}
+.xo{font-weight:800;font-size:13px;letter-spacing:.02em;padding:0 10px;height:34px;display:flex;align-items:center;gap:6px;border:1.5px solid #333;border-radius:999px}
+.xo s{text-decoration-color:var(--p);text-decoration-thickness:2.5px}
+
+/* stories: the far side of the planet, drawn as protest-button badges */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:10px 14px 14px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring{position:relative;width:68px;height:68px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,var(--y),var(--p),var(--m),var(--y))}
+.ring.seen{background:#333}
+.ring > span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #000;background:#1a1a1a center/cover no-repeat;font-size:24px}
+.st small{font-size:11.5px;color:var(--fg);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st em{font-style:normal;font-size:10.5px;color:var(--dim);margin-top:-4px;font-variant-numeric:tabular-nums}
+
+/* posts */
+.post{border-bottom:1px solid var(--line);padding-bottom:14px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:15px;color:#000;background:var(--c)}
+.ph .who{flex:1;min-width:0}
+.ph b{display:block;font-size:14px;font-weight:700}
+.ph small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph small s{text-decoration-color:var(--p);text-decoration-thickness:2px}
+/* the distance sticker, slapped on a little crooked like a zine */
+.far{font-size:12px;font-weight:800;color:#000;background:var(--y);padding:4px 9px;border-radius:999px;transform:rotate(-2deg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm{position:relative;width:100%;background:#0c0c0c;overflow:hidden}
+.pm img,.pm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pm .burst{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;color:var(--p);opacity:0;transform:scale(.4);pointer-events:none}
+.pm .burst.go{animation:burst .8s ease-out}
+@keyframes burst{15%{opacity:1;transform:scale(1.1)}30%{transform:scale(.95)}70%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.pa{display:flex;align-items:center;gap:4px;padding:6px 6px 0}
+.pa .ib svg{width:26px;height:26px}
+.pa .sp{flex:1}
+.pa .liked{color:var(--p)}
+.pa .liked svg path{fill:var(--p)}
+.pc{padding:4px 14px 0;font-size:14.5px;line-height:1.5}
+.pc b{font-weight:700;margin-right:5px}
+.pc .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#E6E6E6}
+.pc .t.open{-webkit-line-clamp:20}
+.ps{padding:6px 14px 0;font-size:12px;color:var(--dim)}
+
+/* far-world dispatch */
+.np{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#111}
+.np .photo{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.42) saturate(1.1)}
+.np .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 18px}
+.np .clock{font-weight:850;letter-spacing:-.04em;font-size:64px;line-height:.95;color:var(--y);font-variant-numeric:tabular-nums}
+.np .clock small{display:block;letter-spacing:0;font-family:var(--sans);font-size:13px;font-weight:600;color:#fff;margin-top:10px;opacity:.85}
+.np h3{font-size:clamp(22px,6.4vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.np h3.sum,.sv h3.sum{font-size:clamp(18px,5vw,22px);line-height:1.38;letter-spacing:-.01em}
+.np .from{margin-top:10px;font-size:12px;color:rgba(255,255,255,.7)}
+.tr{font-size:13px;font-weight:700;padding:0 12px;width:auto}
+
+.sk .pm{background:linear-gradient(110deg,#0d0d0d 30%,#1d1a12 45%,#1d1219 55%,#0d0d0d 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.sk .av{background:#1a1a1a}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* onboarding: cross out what you love */
+.sheet{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;display:none}
+.sheet.on{display:block}
+.sheet .in{max-width:470px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+.rule a{color:var(--mute);text-underline-offset:3px}
+.rule{margin-top:18px;max-width:34em;font-size:13px;line-height:1.6;color:var(--dim)}
+.cmd{margin-top:28px;font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--y)}
+.words{margin-top:10px;display:flex;flex-wrap:wrap;column-gap:16px;align-items:baseline}
+.word{position:relative;font-weight:850;font-size:clamp(30px,8.8vw,42px);letter-spacing:-.035em;line-height:1.22;transition:color .2s}
+.word svg{position:absolute;left:-4%;top:40%;width:108%;height:32%;overflow:visible;pointer-events:none}
+.word svg path{fill:none;stroke:var(--p);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .35s ease-out}
+.word[aria-pressed=true]{color:#4a4a4a}
+.word[aria-pressed=true] svg path{stroke-dashoffset:0}
+.where{margin-top:26px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.where select{font:inherit;color:var(--fg);background:#000;border:0;border-bottom:1.5px solid var(--y);padding:4px 0;font-weight:700}
+.go{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,#000 30%)}
+.go button{display:block;width:100%;max-width:438px;margin:0 auto;background:var(--y);color:#000;font-size:17px;font-weight:850;padding:17px;border-radius:999px}
+.go button[disabled]{background:#1d1d1d;color:#666}
+
+/* story viewer */
+.sv{position:fixed;inset:0;z-index:60;background:#000;display:none}
+.sv.on{display:block}
+.sv .box{position:relative;max-width:470px;height:100%;margin:0 auto;overflow:hidden}
+.sv .photo{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.38)}
+.sv .bars{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.sv .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.sv .bars i b{display:block;height:100%;width:0;background:var(--y)}
+.sv .hd{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:12px;right:6px;display:flex;align-items:center;gap:10px;z-index:3}
+.sv .hd .fl{font-size:26px}
+.sv .hd b{font-size:14px}
+.sv .hd small{display:block;font-size:12px;color:rgba(255,255,255,.75)}
+.sv .hd .x{margin-left:auto}
+.sv .body{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 36px);z-index:3}
+.sv .clock{font-weight:850;letter-spacing:-.04em;font-size:80px;line-height:.95;color:var(--y);font-variant-numeric:tabular-nums}
+.sv h3{margin-top:18px;font-size:clamp(24px,7vw,31px);font-weight:800;line-height:1.24;letter-spacing:-.02em}
+.sv .links{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.sv .links a{font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sv .links a.y{background:var(--y);color:#000}
+.sv .cap{margin-top:14px;font-size:11px;color:rgba(255,255,255,.6)}
+.sv .tap{position:absolute;top:80px;bottom:200px;width:40%;z-index:2}
+.sv .tap.l{left:0}.sv .tap.r{right:0}
+
+.toast{position:fixed;z-index:70;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translate(-50%,10px);opacity:0;transition:.22s;background:var(--p);color:#000;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:12px;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.qrbox{display:none;position:fixed;right:32px;bottom:32px;width:150px;padding:12px;background:var(--y);border-radius:14px}
+.qrbox svg{width:100%;height:auto}
+@media (min-width:1000px) and (pointer:fine){.qrbox{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- The mark: the anarchy circle-A, turned upside down. In logic, ∀ means "for all". -->
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="9"/><path d="M27 22 L50 80 L73 22 M35 42 H65" fill="none" stroke="currentColor" stroke-width="9"/></symbol></defs></svg>
+<div class="wrap">
+  <header>
+    <span class="mark"><svg><use href="#mk"/></svg><b class="wm"></b></span>
+    <button class="xo" id="openSet" aria-label="Change what you crossed out"><s>LOVE</s></button>
+  </header>
+  <nav class="stories" id="stories" aria-label="Far countries"></nav>
+  <main id="feed"></main>
+</div>
+
+<section class="sheet" id="sheet"><div class="in">
+  <span class="mark"><svg><use href="#mk"/></svg><b class="wm"></b></span>
+  <p class="cmd">Cross out what you love ↓</p>
+  <div class="words" id="words"></div>
+  <p class="where">You are in <select id="country"></select></p>
+  <p class="rule">It does the opposite of you. Like something and it leaves. Stare at it and it drifts away. Scroll past it and it comes back.</p>
+  <p class="rule"><a href="https://github.com/parang1928-code/counteralgorithm/issues/new?title=Feedback%3A%20&labels=feedback" target="_blank" rel="noopener">Tell us what to change</a></p>
+</div><div class="go"><button id="go"></button></div></section>
+
+<section class="sv" id="sv"><div class="box">
+  <div class="photo" id="svPhoto"></div>
+  <div class="bars" id="svBars"></div>
+  <div class="hd"><span class="fl" id="svFlag"></span><div><b id="svName"></b><small id="svKm"></small></div><button class="ib x" id="svX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="tap l" id="svPrev" aria-label="Previous"></button><button class="tap r" id="svNext" aria-label="Next"></button>
+  <div class="body"><div class="clock" id="svClock"></div><h3 id="svTitle"></h3><div class="links" id="svLinks"></div><p class="cap" id="svCap"></p></div>
+</div></section>
+
+<div class="toast" id="toast"></div>
+<div class="qrbox" id="qr"></div>
+
+<script type="module">
+import * as E from './engine.mjs';
+'use strict';
+const BRAND = { html: 'COUNTER<span>∀</span>LGORITHM', text: 'COUNTER∀LGORITHM' };
+document.querySelectorAll('.wm').forEach((b) => { b.innerHTML = BRAND.html; });
+document.title = BRAND.text;
+const KO = (navigator.language || '').toLowerCase().startsWith('ko');
+const WL = KO ? 'ko' : 'en';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const store = { get(k, d){ try { const v = localStorage.getItem('alt.' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { localStorage.setItem('alt.' + k, JSON.stringify(v)); } catch {} } };
+let D = [], C = [], POOL = null;
+const S = { likes: store.get('likes', []), country: store.get('country', null), pen: store.get('pen', {}), seen: new Set(store.get('seen', []).slice(-3000)) };
+const remember = (id) => { S.seen.add(id); if (S.seen.size % 10 === 0) store.set('seen', [...S.seen].slice(-3000)); };
+
+/* ---------- distance on the map of interests ----------
+   x: people & culture (-1) .. nature & matter (+1);  y: hands & senses (-1) .. ideas (+1)
+   The farther a field is from everything you crossed out, the more often it appears. */
+const loved = () => D.filter((d) => S.likes.includes(d.id));
+const near = (d) => E.nearest(d, loved());
+const opposite = (d) => E.opposite(d, loved());
+let MAXD = 1;
+const pickDomain = () => E.draw(E.weights(D, S.likes, S.pen));
+const km = E.km;
+const home = () => C.find((c) => c.g === S.country) || C[0];
+let FAR = null;  // fixed per session so the stories row does not reshuffle while you scroll
+const farthest = () => (FAR ||= E.farthest(home(), C, 8));
+const setPen = (p) => { S.pen = p; store.set('pen', p); };
+const clock = (tz) => new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:tz });
+
+/* ---------- content: the prebuilt pool first, live sources when it runs dry ---------- */
+const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+async function live(d){
+  try {
+    if (d.src.i) {
+      const j = await getJSON(`https://api.inaturalist.org/v1/observations?photos=true&quality_grade=research&photo_license=cc0,cc-by,cc-by-sa&term_id=17&term_value_id=18&taxon_id=${pick(d.src.i)}&per_page=30&page=${1 + Math.floor(Math.random() * 30)}&locale=${WL}&order_by=votes`);
+      return j.results.filter((o) => o.photos?.[0] && o.taxon).map((o) => { const ph = o.photos[0], z = ph.original_dimensions || {}; return { id:`n:${o.id}`, k:'nat', title:o.taxon.preferred_common_name || o.taxon.name, sub:o.taxon.name, place:(o.place_guess || '').split(',').slice(-2).join(',').trim(), date:o.observed_on, img:ph.url.replace('square', 'large'), w:z.width || 1, h:z.height || 1, url:o.uri, src:`iNaturalist · ${ph.attribution}` }; });
+    }
+    if (d.src.w) {
+      const j = await getJSON(`https://${WL}.wikipedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrsearch=${encodeURIComponent(pick(d.src.w[WL]))}&gsrlimit=30&gsroffset=${Math.floor(Math.random() * 60)}&prop=pageimages|extracts|info&inprop=url&piprop=thumbnail&pithumbsize=1080&exintro=1&explaintext=1&exsentences=4`);
+      return Object.values(j.query?.pages || {}).filter((p) => p.thumbnail && p.thumbnail.width >= 360 && !/\.svg/i.test(p.thumbnail.source) && (p.extract || '').length > 60).map((p) => ({ id:`w:${WL}:${p.pageid}`, k:'wiki', title:p.title, text:p.extract, img:p.thumbnail.source, w:p.thumbnail.width, h:p.thumbnail.height, url:p.fullurl, src:'Wikipedia · CC BY-SA' }));
+    }
+  } catch {}
+  return [];
+}
+async function nextItem(d){
+  let list = (POOL?.items?.[d.id] || []).filter((x) => !S.seen.has(x.id));
+  if (!list.length) { const more = await live(d); if (POOL) POOL.items[d.id] = (POOL.items[d.id] || []).concat(more); list = more.filter((x) => !S.seen.has(x.id)); }
+  if (!list.length) return null;
+  const x = pick(list); remember(x.id); return x;
+}
+
+/* ---------- posts ---------- */
+const I = {
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9c0 6.1-8 11-8 11z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>',
+  open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  burst:'<svg viewBox="0 0 100 100"><g fill="#fff">' + Array.from({ length: 10 }, (_, i) => `<ellipse cx="50" cy="22" rx="9" ry="20" transform="rotate(${i * 36} 50 50)"/>`).join('') + '</g><circle cx="50" cy="50" r="13" fill="#FFE800"/></svg>',
+};
+const ratio = (w, h) => Math.min(1.25, Math.max(0.56, (h || 1) / (w || 1)));
+const translate = (u) => `https://translate.google.com/translate?sl=auto&tl=${WL}&u=${encodeURIComponent(u)}`;
+const trLink = (a) => a.text ? `https://translate.google.com/?sl=en&tl=${WL}&text=${encodeURIComponent(a.text)}` : translate(a.url);
+const credit = (a, photo) => a.text ? `Summary: Wikipedia Current events (CC BY-SA) · Reported by ${a.src}` : `Headline from ${a.src} via GDELT${photo ? ` · Photo: ${photo.caption} (Wikipedia)` : ''}`;
+function topicPost(d, x){
+  const el = document.createElement('article'); el.className = 'post';
+  const pct = Math.max(1, Math.round((near(d) / MAXD) * 100));
+  const text = x.k === 'nat' ? [x.place, x.date].filter(Boolean).join(' · ') : x.text;
+  el.innerHTML = `<div class="ph"><span class="av" style="--c:${d.color}">${esc(d.en[0])}</span><div class="who"><b>${esc(d.en)}</b><small><s>${esc(opposite(d).en)}</s> → ${esc(d.en)}</small></div><span class="far">${pct}% AWAY</span></div>
+    <div class="pm" style="aspect-ratio:1/${ratio(x.w, x.h)}">${x.vid ? `<video src="${x.vid}" poster="${x.img}" muted loop playsinline preload="none"></video>` : `<img src="${x.img}" alt="${esc(x.title)}" loading="lazy" referrerpolicy="no-referrer">`}<span class="burst">${I.burst}</span></div>
+    <div class="pa"><button class="ib lk" aria-label="Like, and see less of it">${I.heart}</button><button class="ib sh" aria-label="Share">${I.share}</button><span class="sp"></span><a class="ib" href="${x.url}" target="_blank" rel="noopener" aria-label="Open source">${I.open}</a></div>
+    <div class="pc"><p class="t"><b>${esc(x.title)}</b>${x.sub && x.sub !== x.title ? `<i style="color:var(--mute)">${esc(x.sub)}</i> ` : ''}${esc(text)}</p></div>
+    <p class="ps">${esc(x.src)}</p>`;
+  const t = el.querySelector('.t'); t.onclick = () => t.classList.toggle('open');
+  const lk = el.querySelector('.lk'), burst = el.querySelector('.burst');
+  const like = (force) => {
+    const on = force ?? !lk.classList.contains('liked'); if (on === lk.classList.contains('liked')) return;
+    lk.classList.toggle('liked', on);
+    // the reverse of an algorithm: what pulls you in is shown less, and so is everything near it
+    setPen(E.like(S.pen, D, d, on)); toast(on ? pick([`Noted. Less ${d.en}, more elsewhere ✌`, `You liked it, so it's leaving. That's the deal.`, `Liked. Which means goodbye, ${d.en}.`]) : 'Undone.');
+  };
+  lk.onclick = () => like();
+  el.querySelector('.pm').ondblclick = () => { burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go'); like(true); };
+  el.querySelector('.sh').onclick = () => share(x.title);
+  const img = el.querySelector('img'); if (img) img.onerror = () => el.remove();
+  el._d = d; dwellObs.observe(el);
+  return el;
+}
+
+/* ---------- the prank: attention, read backwards ----------
+   Every feed measures how long you look. So does this one, and then it does the opposite. */
+let lastQuip = 0;
+const dwellObs = new IntersectionObserver((es) => es.forEach((e) => {
+  const el = e.target;
+  if (e.isIntersecting && e.intersectionRatio >= 0.6) { el._t0 = performance.now(); return; }
+  if (!el._t0 || document.hidden) return;
+  const ms = performance.now() - el._t0; el._t0 = 0;
+  const { pen, verdict } = E.dwell(S.pen, D, el._d, ms); setPen(pen);
+  if (verdict === 'linger' && ms > 6000 && Date.now() - lastQuip > 45000) {
+    lastQuip = Date.now();
+    toast(pick([`${Math.round(ms / 1000)}s on ${el._d.en}? Interesting. Moving it away.`, `Caught you staring at ${el._d.en}. Less of that now.`, `You lingered. The feed noticed, and went the other way.`]));
+  }
+}), { threshold: [0, 0.6] });
+function newsPost(c, k, a, photo){
+  const el = document.createElement('article'); el.className = 'post';
+  if (a.img) photo = { img: a.img, caption: a.topic || '' };
+  el.innerHTML = `<div class="ph"><span class="av" style="--c:#fff;font-family:var(--sans);font-size:19px">${c.flag}</span><div class="who"><b>${esc(c.en)}</b><small>${esc(a.src)}</small></div>${k ? `<span class="far">${k.toLocaleString()} KM</span>` : ''}</div>
+    <div class="np">${photo ? `<div class="photo" style="background-image:url('${photo.img}')"></div>` : `<div class="photo" style="background:radial-gradient(120% 80% at 20% 10%,${c.gr[0]},transparent 60%),radial-gradient(120% 90% at 90% 100%,${c.gr[1]},transparent 55%),#070708;filter:none"></div>`}
+      <div class="in"><div class="clock" data-tz="${c.tz}">${clock(c.tz)}<small>${esc(c.city)}, now</small></div><div><h3 class="${a.text ? 'sum' : ''}">${esc(a.text || a.title)}</h3><p class="from">${esc(credit(a, photo))}</p></div></div></div>
+    <div class="pa"><button class="ib sh" aria-label="Share">${I.share}</button><span class="sp"></span><a class="ib tr" href="${trLink(a)}" target="_blank" rel="noopener">Translate</a><a class="ib" href="${a.url}" target="_blank" rel="noopener" aria-label="Open source">${I.open}</a></div>`;
+  el.querySelector('.sh').onclick = () => share(a.text || a.title);
+  return el;
+}
+/* ---------- the other side of the planet, the other season, the other century ---------- */
+const WX = (c) => c === 0 ? ['Clear', '☀'] : c <= 3 ? ['Partly cloudy', '⛅'] : c <= 48 ? ['Fog', '🌫'] : c <= 57 ? ['Drizzle', '🌦'] : c <= 67 ? ['Rain', '🌧'] : c <= 77 ? ['Snow', '❄'] : c <= 82 ? ['Showers', '🌦'] : ['Thunderstorm', '⛈'];
+async function weatherAt(points){
+  const j = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${points.map((p) => p.lat.toFixed(3)).join(',')}&longitude=${points.map((p) => p.lon.toFixed(3)).join(',')}&current=temperature_2m,is_day,weather_code&timezone=auto`);
+  return (Array.isArray(j) ? j : [j]).map((x) => ({ t: Math.round(x.current.temperature_2m), day: !!x.current.is_day, code: x.current.weather_code, off: x.utc_offset_seconds, tz: x.timezone }));
+}
+const timeAt = (off) => new Date(Date.now() + off * 1000).toISOString().slice(11, 16);
+function cardPost({ av, who, sub, tag, bg, big, bigSmall, h3, from, url, shareText }){
+  const el = document.createElement('article'); el.className = 'post';
+  el.innerHTML = `<div class="ph"><span class="av" style="--c:#fff;font-family:var(--sans);font-size:19px">${av}</span><div class="who"><b>${esc(who)}</b><small>${esc(sub)}</small></div>${tag ? `<span class="far">${esc(tag)}</span>` : ''}</div>
+    <div class="np"><div class="photo" style="${bg}"></div><div class="in"><div class="clock">${big}<small>${esc(bigSmall)}</small></div><div><h3 class="sum">${esc(h3)}</h3><p class="from">${esc(from)}</p></div></div></div>
+    <div class="pa"><button class="ib sh" aria-label="Share">${I.share}</button><span class="sp"></span>${url ? `<a class="ib" href="${url}" target="_blank" rel="noopener" aria-label="Open source">${I.open}</a>` : ''}</div>`;
+  el.querySelector('.sh').onclick = () => share(shareText || h3);
+  return el;
+}
+const grad = (a, b) => `background:radial-gradient(120% 80% at 20% 10%,${a},transparent 60%),radial-gradient(120% 90% at 90% 100%,${b},transparent 55%),#070708;filter:none`;
+
+// Straight through the planet: what is on the exact opposite side of the Earth from you
+let antiDone = false;
+async function antipodePost(){
+  if (antiDone) return null; antiDone = true;
+  const h = home(), a = E.antipode(h);
+  try {
+    const [[me, there], geo] = await Promise.all([
+      weatherAt([h, a]),
+      getJSON(`https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&generator=geosearch&ggscoord=${a.lat}|${a.lon}&ggsradius=10000&ggslimit=5&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=1080`).catch(() => null),
+    ]);
+    const pg = Object.values(geo?.query?.pages || {}).find((p) => p.thumbnail) || Object.values(geo?.query?.pages || {})[0];
+    const place = pg ? pg.title : 'Open water';
+    const [w, icon] = WX(there.code);
+    return cardPost({ av: '⊕', who: 'Your antipode', sub: `${Math.abs(a.lat).toFixed(2)}°${a.lat < 0 ? 'S' : 'N'} ${Math.abs(a.lon).toFixed(2)}°${a.lon < 0 ? 'W' : 'E'}`, tag: '20,015 KM',
+      bg: pg?.thumbnail ? `background-image:url('${pg.thumbnail.source}')` : grad(there.day ? '#0b6fa8' : '#151a55', '#03263b'),
+      big: `${timeAt(there.off)}`, bigSmall: `${there.day ? 'Daytime' : 'Night'} · ${E.season(a.lat)} · ${there.t}°C ${icon}`,
+      h3: `Dig straight down from ${h.city} and you come out here: ${place}. It is ${there.day ? 'day' : 'night'} and ${there.t}°C. At home it is ${me.t}°C.`,
+      from: `Weather: Open-Meteo (CC BY 4.0)${pg ? ' · Place: Wikipedia (CC BY-SA)' : ''}`, url: pg?.fullurl || `https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=6/${a.lat}/${a.lon}`,
+      shareText: `The opposite side of the Earth from ${h.city}: ${place}` });
+  } catch { return null; }
+}
+
+// The opposite weather, right now, in one of the farthest places
+async function weatherPost(){
+  const f = farthest(); if (!f.length) return null;
+  const { c, k } = pick(f.slice(0, 5)), h = home();
+  try {
+    const [me, there] = await weatherAt([h, c]);
+    const [w, icon] = WX(there.code), [w0] = WX(me.code);
+    const diff = there.t - me.t;
+    return cardPost({ av: c.flag, who: c.en, sub: `${c.city} · ${E.season(c.lat)}`, tag: `${diff > 0 ? '+' : ''}${diff}°`,
+      bg: grad(there.day ? '#f59e0b' : '#1e1b6b', there.day ? '#ef4444' : '#0f766e'),
+      big: `${there.t}°`, bigSmall: `${w} ${icon} · ${timeAt(there.off)} in ${c.city}`,
+      h3: `${there.day ? 'Daylight' : 'Night'} in ${c.city}, ${there.t}°C and ${w.toLowerCase()}. You: ${me.t}°C, ${w0.toLowerCase()}, ${E.isDay(h.lon) ? 'day' : 'night'}. ${k.toLocaleString()} km between you.`,
+      from: 'Weather: Open-Meteo (CC BY 4.0)', url: `https://open-meteo.com/en/docs#latitude=${c.lat}&longitude=${c.lon}`,
+      shareText: `Right now in ${c.city}: ${there.t}°C, ${w.toLowerCase()}` });
+  } catch { return null; }
+}
+
+// Same date, far century: the oldest things that happened on this day
+let OTD = null;
+async function onThisDayPost(){
+  if (!OTD) {
+    const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+    const pre = POOL?.onthisday?.[`${mm}-${dd}`];
+    try { OTD = pre || (await getJSON(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`)).events; } catch { OTD = []; }
+    OTD = OTD.filter((e) => !E.UNWELCOME.test(e.text) && e.pages?.some((p) => p.thumbnail)).sort((a, b) => a.year - b.year);
+  }
+  const e = OTD.find((x) => !S.seen.has('d:' + x.year + x.text.slice(0, 20)));
+  if (!e) return null;
+  remember('d:' + e.year + e.text.slice(0, 20));
+  const p = e.pages.find((x) => x.thumbnail), ago = new Date().getFullYear() - e.year;
+  return cardPost({ av: '⧗', who: 'Same day, another century', sub: `${ago.toLocaleString()} years ago`, tag: `${e.year}`,
+    bg: `background-image:url('${p.thumbnail.source}')`, big: `${e.year}`, bigSmall: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + `, ${ago.toLocaleString()} years ago`,
+    h3: e.text, from: 'Wikipedia · On this day (CC BY-SA)', url: p.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(p.title)}` });
+}
+
+async function share(title){
+  const url = location.href.split(/[?#]/)[0];
+  try { if (navigator.share) return await navigator.share({ title, text:`${title} — via ${BRAND.text}`, url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch {}
+}
+let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- endless feed ---------- */
+const feed = $('feed'); let busy = false, count = 0;
+const skel = () => { const s = document.createElement('article'); s.className = 'post sk'; s.innerHTML = '<div class="ph"><span class="av"></span></div><div class="pm" style="aspect-ratio:4/5"></div>'; return s; };
+async function more(n = 4){
+  if (busy) return; busy = true;
+  const holders = Array.from({ length: n }, () => feed.appendChild(skel()));
+  await Promise.all(holders.map(async (h) => {
+    count++;
+    let el = count % 5 === 0 ? worldPost() : count === 3 ? await antipodePost() : count % 9 === 7 ? await weatherPost() : count % 9 === 2 && count > 3 ? await onThisDayPost() : null;
+    for (let i = 0; i < 3 && !el; i++) { const d = pickDomain(); const x = await nextItem(d); if (x) el = topicPost(d, x); }
+    if (el) { h.replaceWith(el); const v = el.querySelector('video'); if (v) vio.observe(v); } else h.remove();
+  }));
+  busy = false;
+}
+function worldPost(){
+  const f = farthest(); if (!POOL) return null;
+  for (let i = 0; i < 4; i++) {
+    const { c, k } = pick(f), w = POOL.world?.[c.g];
+    const a = w?.items?.find((x) => !S.seen.has('g:' + x.url) && !E.UNWELCOME.test(x.text || x.title)); if (!a) continue;  // real news first: items are ordered events-then-headlines
+    remember('g:' + a.url); return newsPost(c, k, a, w.photos?.length ? pick(w.photos) : null);
+  }
+  // otherwise any real story from anywhere that is not home
+  const e = (POOL.events || []).find((x) => !S.seen.has('g:' + x.url) && !x.countries.includes(S.country) && !E.UNWELCOME.test(x.text));
+  if (!e) return null;
+  remember('g:' + e.url);
+  const c = C.find((x) => e.countries.includes(x.g)) || { en: 'World', flag: '🌍', city: 'Earth', tz: 'UTC', gr: ['#222', '#111'], lat: 0, lon: 0 };
+  return newsPost(c, c.lat || c.lon ? km(home(), c) : 0, e, null);
+}
+const vio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.6 });
+addEventListener('scroll', () => { if (innerHeight + scrollY > document.body.scrollHeight - innerHeight * 2.5) more(); }, { passive:true });
+setInterval(() => document.querySelectorAll('[data-tz]').forEach((el) => { el.firstChild.nodeValue = clock(el.dataset.tz); }), 20000);
+
+/* ---------- stories: the farthest countries, right now ---------- */
+function renderStories(){
+  $('stories').innerHTML = farthest().map(({ c }, i) => {
+    const ph = POOL?.world?.[c.g]?.photos?.[0];
+    return `<button class="st" data-i="${i}"><span class="ring"><span style="${ph ? `background-image:url('${ph.img}')` : ''}">${ph ? '' : c.flag}</span></span><small>${c.flag} ${esc(c.city)}</small><em data-tz="${c.tz}">${clock(c.tz)}</em></button>`;
+  }).join('');
+  $('stories').querySelectorAll('.st').forEach((b) => b.onclick = () => { b.querySelector('.ring').classList.add('seen'); story(+b.dataset.i); });
+}
+let SV = null;
+function story(i){
+  const { c, k } = farthest()[i], w = POOL?.world?.[c.g] || { items: [], photos: [] };
+  const items = w.items.slice(0, 6); if (!items.length) { toast('No fresh news there yet'); return; }
+  SV = { n: 0, items, c, k, w };
+  $('svBars').innerHTML = items.map(() => '<i><b></b></i>').join('');
+  $('svFlag').textContent = c.flag; $('svName').textContent = `${c.en} · ${c.city}`; $('svKm').textContent = `${k.toLocaleString()} km away`;
+  $('sv').classList.add('on'); document.body.style.overflow = 'hidden'; showStory();
+}
+function showStory(){
+  const { items, n, c, w } = SV, a = items[n], ph = a.img ? { img: a.img, caption: a.topic || '' } : w.photos?.length ? w.photos[n % w.photos.length] : null;
+  $('svPhoto').style.backgroundImage = ph ? `url('${ph.img}')` : `radial-gradient(120% 80% at 20% 10%,${c.gr[0]},transparent 60%),radial-gradient(120% 90% at 90% 100%,${c.gr[1]},transparent 55%)`;
+  $('svClock').textContent = clock(c.tz); $('svTitle').textContent = a.text || a.title; $('svTitle').className = a.text ? 'sum' : '';
+  $('svLinks').innerHTML = `<a class="y" href="${trLink(a)}" target="_blank" rel="noopener">Translate</a><a href="${a.url}" target="_blank" rel="noopener">${esc(a.src)}</a>`;
+  $('svCap').textContent = credit(a, ph);
+  [...$('svBars').children].forEach((b, j) => { b.firstChild.style.transition = 'none'; b.firstChild.style.width = j < n ? '100%' : '0'; });
+  const bar = $('svBars').children[n].firstChild; void bar.offsetWidth; bar.style.transition = 'width 7s linear'; bar.style.width = '100%';
+  clearTimeout(SV.timer); SV.timer = setTimeout(() => step(1), 7000);
+}
+function step(dir){ if (!SV) return; const n = SV.n + dir; if (n < 0) return; if (n >= SV.items.length) return closeStory(); SV.n = n; showStory(); }
+function closeStory(){ if (SV) clearTimeout(SV.timer); SV = null; $('sv').classList.remove('on'); document.body.style.overflow = ''; }
+$('svNext').onclick = () => step(1); $('svPrev').onclick = () => step(-1); $('svX').onclick = closeStory;
+addEventListener('keydown', (e) => { if (!SV) return; if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+/* ---------- onboarding: cross out what you love ---------- */
+const scribble = () => { const r = () => +(Math.random() * 6 - 3).toFixed(1); return `<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 ${10 + r()} C 25 ${4 + r()}, 45 ${16 + r()}, 60 ${9 + r()} S 88 ${6 + r()}, 98 ${11 + r()}"/></svg>`; };
+function openSheet(){
+  $('words').innerHTML = D.map((d) => `<button class="word" data-id="${d.id}" aria-pressed="${S.likes.includes(d.id)}">${esc(d.en)}${scribble()}</button>`).join('');
+  const check = () => { const n = $('words').querySelectorAll('[aria-pressed=true]').length; $('go').disabled = n < 2; $('go').textContent = n < 2 ? `Cross out ${2 - n} more` : 'Show me the other side'; };
+  $('words').querySelectorAll('.word').forEach((b) => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); check(); });
+  $('country').innerHTML = C.map((c) => `<option value="${c.g}" ${c.g === S.country ? 'selected' : ''}>${c.flag} ${esc(c.en)}</option>`).join('');
+  check(); $('sheet').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+$('go').onclick = () => {
+  S.likes = [...$('words').querySelectorAll('[aria-pressed=true]')].map((b) => b.dataset.id); S.country = $('country').value;
+  store.set('likes', S.likes); store.set('country', S.country);
+  $('sheet').classList.remove('on'); document.body.style.overflow = ''; start();
+};
+$('openSet').onclick = openSheet;
+
+function start(){ FAR = null; MAXD = Math.max(...D.map(near)); feed.innerHTML = ''; count = 0; scrollTo(0, 0); renderStories(); more(4).then(() => more(4)); }
+function guessCountry(){
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const c = C.find((x) => x.tz === tz); if (c) return c.g;
+  const r = (navigator.language.split('-')[1] || '').toUpperCase();
+  return ({ KR:'southkorea', JP:'japan', US:'unitedstates', GB:'unitedkingdom', MX:'mexico', BR:'brazil', FR:'france', DE:'germany', ES:'spain', IT:'italy', IN:'india', AU:'australia', CA:'canada' })[r] || 'unitedstates';
+}
+(async () => {
+  const cfg = await getJSON('config.json'); D = cfg.domains; C = cfg.countries;
+  if (!S.country) S.country = guessCountry();
+  try { POOL = await getJSON(`data/pool-${WL}.json`); } catch { POOL = { items: {}, world: {} }; }
+  if (S.likes.length >= 2) start(); else openSheet();
+  if (innerWidth >= 1000 && window.qrcode) { const q = qrcode(0, 'M'); q.addData(location.href.split(/[?#]/)[0]); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize:4, margin:0, scalable:true }); }
+})();
+</script>
+</body>
+</html>

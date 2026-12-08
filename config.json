@@ -1,0 +1,1158 @@
+{
+"domains": [
+{
+"id": "psych",
+"ko": "심리학",
+"en": "Psychology",
+"color": "#E58BA0",
+"x": -0.8,
+"y": 0.7,
+"src": {
+"w": {
+"ko": [
+"인지 편향",
+"기억 (심리학)",
+"꿈",
+"애착 이론",
+"착시"
+],
+"en": [
+"cognitive bias",
+"false memory",
+"dream",
+"attachment theory",
+"optical illusion"
+]
+}
+}
+},
+{
+"id": "econ",
+"ko": "경제·돈",
+"en": "Economics",
+"color": "#E3B341",
+"x": -0.6,
+"y": 0.85,
+"src": {
+"w": {
+"ko": [
+"인플레이션",
+"화폐의 역사",
+"경제 거품",
+"게임 이론",
+"무역"
+],
+"en": [
+"hyperinflation",
+"history of money",
+"economic bubble",
+"game theory",
+"trade route"
+]
+}
+}
+},
+{
+"id": "politics",
+"ko": "정치·사회",
+"en": "Politics",
+"color": "#D9534F",
+"x": -0.95,
+"y": 0.5,
+"src": {
+"w": {
+"ko": [
+"선거 제도",
+"헌법",
+"국제기구",
+"시민 운동"
+],
+"en": [
+"electoral system",
+"constitution",
+"international organization",
+"civil rights movement"
+]
+}
+}
+},
+{
+"id": "tech",
+"ko": "기술·AI",
+"en": "Tech & AI",
+"color": "#58A6FF",
+"x": 0.1,
+"y": 0.85,
+"src": {
+"w": {
+"ko": [
+"인공지능",
+"반도체",
+"로봇",
+"암호학",
+"컴퓨터의 역사"
+],
+"en": [
+"artificial intelligence",
+"semiconductor",
+"robot",
+"cryptography",
+"history of computing"
+]
+}
+}
+},
+{
+"id": "fashion",
+"ko": "패션·뷰티",
+"en": "Fashion",
+"color": "#F08CD0",
+"x": -0.75,
+"y": -0.75,
+"src": {
+"w": {
+"ko": [
+"패션 디자이너",
+"직물",
+"신발",
+"향수"
+],
+"en": [
+"fashion designer",
+"textile",
+"footwear",
+"perfume"
+]
+}
+}
+},
+{
+"id": "sports",
+"ko": "스포츠",
+"en": "Sports",
+"color": "#3FB950",
+"x": -0.45,
+"y": -0.95,
+"src": {
+"w": {
+"ko": [
+"올림픽 종목",
+"마라톤",
+"체스",
+"등산"
+],
+"en": [
+"Olympic sport",
+"marathon",
+"chess",
+"mountaineering"
+]
+}
+}
+},
+{
+"id": "music",
+"ko": "음악",
+"en": "Music",
+"color": "#BC8CFF",
+"x": -0.85,
+"y": -0.35,
+"src": {
+"w": {
+"ko": [
+"악기",
+"오페라",
+"재즈",
+"민속 음악"
+],
+"en": [
+"musical instrument",
+"opera",
+"jazz",
+"folk music"
+]
+}
+}
+},
+{
+"id": "film",
+"ko": "영화·드라마",
+"en": "Film & TV",
+"color": "#FF7B72",
+"x": -0.95,
+"y": -0.15,
+"src": {
+"w": {
+"ko": [
+"영화 감독",
+"애니메이션 영화",
+"무성 영화"
+],
+"en": [
+"film director",
+"animated film",
+"silent film"
+]
+}
+}
+},
+{
+"id": "food",
+"ko": "음식",
+"en": "Food",
+"color": "#F0883E",
+"x": -0.3,
+"y": -0.85,
+"src": {
+"w": {
+"ko": [
+"향신료",
+"발효 식품",
+"치즈",
+"전통 음식"
+],
+"en": [
+"spice",
+"fermented food",
+"cheese",
+"traditional dish"
+]
+}
+}
+},
+{
+"id": "travel",
+"ko": "여행",
+"en": "Travel",
+"color": "#39C5CF",
+"x": -0.55,
+"y": -0.5,
+"src": {
+"w": {
+"ko": [
+"세계유산",
+"섬",
+"사막",
+"고대 도시"
+],
+"en": [
+"World Heritage Site",
+"island",
+"desert",
+"ancient city"
+]
+}
+}
+},
+{
+"id": "history",
+"ko": "역사",
+"en": "History",
+"color": "#C9A26B",
+"x": -0.9,
+"y": 0.2,
+"src": {
+"w": {
+"ko": [
+"고대 문명",
+"제국",
+"중세",
+"혁명"
+],
+"en": [
+"ancient civilization",
+"empire",
+"Middle Ages",
+"revolution"
+]
+}
+}
+},
+{
+"id": "art",
+"ko": "미술",
+"en": "Art",
+"color": "#FF9BCE",
+"x": -0.65,
+"y": -0.1,
+"src": {
+"w": {
+"ko": [
+"회화",
+"조각",
+"인상주의",
+"민화"
+],
+"en": [
+"painting",
+"sculpture",
+"impressionism",
+"folk art"
+]
+}
+}
+},
+{
+"id": "math",
+"ko": "수학",
+"en": "Mathematics",
+"color": "#79C0FF",
+"x": 0.25,
+"y": 1.0,
+"src": {
+"w": {
+"ko": [
+"위상수학",
+"소수 (수론)",
+"프랙털",
+"확률론",
+"무한"
+],
+"en": [
+"topology",
+"prime number",
+"fractal",
+"probability theory",
+"infinity"
+]
+}
+}
+},
+{
+"id": "lang",
+"ko": "언어학",
+"en": "Linguistics",
+"color": "#D2A8FF",
+"x": -0.55,
+"y": 0.55,
+"src": {
+"w": {
+"ko": [
+"어족",
+"문자 체계",
+"사어",
+"수어"
+],
+"en": [
+"language family",
+"writing system",
+"extinct language",
+"sign language"
+]
+}
+}
+},
+{
+"id": "myth",
+"ko": "신화·전설",
+"en": "Mythology",
+"color": "#E2C08D",
+"x": -0.85,
+"y": 0.05,
+"src": {
+"w": {
+"ko": [
+"신화",
+"민담",
+"전설의 생물"
+],
+"en": [
+"mythology",
+"folklore",
+"legendary creature"
+]
+}
+}
+},
+{
+"id": "archae",
+"ko": "고고학",
+"en": "Archaeology",
+"color": "#B08800",
+"x": -0.2,
+"y": 0.1,
+"src": {
+"w": {
+"ko": [
+"고고학 유적",
+"동굴 벽화",
+"난파선",
+"고대 도자기"
+],
+"en": [
+"archaeological site",
+"cave painting",
+"shipwreck",
+"ancient pottery"
+]
+}
+}
+},
+{
+"id": "archi",
+"ko": "건축",
+"en": "Architecture",
+"color": "#8B949E",
+"x": -0.1,
+"y": -0.4,
+"src": {
+"w": {
+"ko": [
+"고딕 건축",
+"현수교",
+"전통 가옥",
+"성당"
+],
+"en": [
+"Gothic architecture",
+"suspension bridge",
+"vernacular architecture",
+"cathedral"
+]
+}
+}
+},
+{
+"id": "med",
+"ko": "의학·몸",
+"en": "Medicine",
+"color": "#FF6E91",
+"x": 0.3,
+"y": 0.4,
+"src": {
+"w": {
+"ko": [
+"면역계",
+"백신",
+"의학의 역사",
+"약초"
+],
+"en": [
+"immune system",
+"vaccine",
+"history of medicine",
+"medicinal plant"
+]
+}
+}
+},
+{
+"id": "chem",
+"ko": "화학·물질",
+"en": "Chemistry",
+"color": "#56D4DD",
+"x": 0.6,
+"y": 0.75,
+"src": {
+"w": {
+"ko": [
+"화학 원소",
+"결정",
+"촉매",
+"광물"
+],
+"en": [
+"chemical element",
+"crystal",
+"catalysis",
+"mineral"
+]
+}
+}
+},
+{
+"id": "agri",
+"ko": "농업",
+"en": "Agriculture",
+"color": "#9BBF4A",
+"x": 0.45,
+"y": -0.75,
+"src": {
+"w": {
+"ko": [
+"벼",
+"양봉",
+"관개",
+"토양"
+],
+"en": [
+"rice",
+"beekeeping",
+"irrigation",
+"soil"
+]
+}
+}
+},
+{
+"id": "craft",
+"ko": "공예",
+"en": "Crafts",
+"color": "#D29922",
+"x": -0.15,
+"y": -0.95,
+"src": {
+"w": {
+"ko": [
+"도자기",
+"직조",
+"목공",
+"종이접기"
+],
+"en": [
+"pottery",
+"weaving",
+"woodworking",
+"origami"
+]
+}
+}
+},
+{
+"id": "plants",
+"ko": "식물",
+"en": "Plants",
+"color": "#4AC26B",
+"x": 0.85,
+"y": -0.45,
+"src": {
+"i": [
+47126
+]
+}
+},
+{
+"id": "fungi",
+"ko": "버섯·균류",
+"en": "Fungi",
+"color": "#C88B5A",
+"x": 0.95,
+"y": -0.2,
+"src": {
+"i": [
+47170
+]
+}
+},
+{
+"id": "birds",
+"ko": "새",
+"en": "Birds",
+"color": "#5AB4E5",
+"x": 0.65,
+"y": -0.6,
+"src": {
+"i": [
+3
+]
+}
+},
+{
+"id": "sea",
+"ko": "바다 생물",
+"en": "Sea life",
+"color": "#2F81F7",
+"x": 0.95,
+"y": 0.1,
+"src": {
+"i": [
+47178,
+47115,
+47534
+]
+}
+},
+{
+"id": "space",
+"ko": "우주",
+"en": "Space",
+"color": "#A371F7",
+"x": 0.7,
+"y": 0.95,
+"src": {
+"n": [
+"nebula",
+"galaxy",
+"aurora",
+"Saturn",
+"Jupiter",
+"solar flare",
+"Mars surface",
+"comet"
+]
+}
+},
+{
+"id": "earth",
+"ko": "지구·날씨",
+"en": "Earth & weather",
+"color": "#3FB9A0",
+"x": 0.9,
+"y": 0.45,
+"src": {
+"n": [
+"volcano",
+"glacier",
+"hurricane",
+"river delta",
+"dust storm",
+"coral reef from space",
+"wildfire"
+]
+}
+}
+],
+"countries": [
+{
+"g": "southkorea",
+"ko": "대한민국",
+"en": "South Korea",
+"flag": "🇰🇷",
+"lat": 37.6,
+"lon": 127.0,
+"lang": "korean",
+"tz": "Asia/Seoul",
+"city": "Seoul",
+"gr": [
+"#0B3D91",
+"#B31942"
+],
+"match": [
+"South Korea",
+"Korean"
+]
+},
+{
+"g": "japan",
+"ko": "일본",
+"en": "Japan",
+"flag": "🇯🇵",
+"lat": 35.7,
+"lon": 139.7,
+"lang": "japanese",
+"tz": "Asia/Tokyo",
+"city": "Tokyo",
+"gr": [
+"#BC002D",
+"#2B2B2B"
+],
+"match": [
+"Japan",
+"Japanese"
+]
+},
+{
+"g": "unitedstates",
+"ko": "미국",
+"en": "United States",
+"flag": "🇺🇸",
+"lat": 40.7,
+"lon": -74.0,
+"lang": "english",
+"tz": "America/New_York",
+"city": "New York City",
+"gr": [
+"#0A3161",
+"#B31942"
+],
+"match": [
+"United States",
+"American"
+]
+},
+{
+"g": "unitedkingdom",
+"ko": "영국",
+"en": "United Kingdom",
+"flag": "🇬🇧",
+"lat": 51.5,
+"lon": -0.1,
+"lang": "english",
+"tz": "Europe/London",
+"city": "London",
+"gr": [
+"#012169",
+"#C8102E"
+],
+"match": [
+"United Kingdom",
+"British"
+]
+},
+{
+"g": "mexico",
+"ko": "멕시코",
+"en": "Mexico",
+"flag": "🇲🇽",
+"lat": 19.4,
+"lon": -99.1,
+"lang": "spanish",
+"tz": "America/Mexico_City",
+"city": "Mexico City",
+"gr": [
+"#006847",
+"#CE1126"
+],
+"match": [
+"Mexico",
+"Mexican"
+]
+},
+{
+"g": "argentina",
+"ko": "아르헨티나",
+"en": "Argentina",
+"flag": "🇦🇷",
+"lat": -34.6,
+"lon": -58.4,
+"lang": "spanish",
+"tz": "America/Argentina/Buenos_Aires",
+"city": "Buenos Aires",
+"gr": [
+"#4F8FCB",
+"#1C3F6E"
+],
+"match": [
+"Argentin"
+]
+},
+{
+"g": "brazil",
+"ko": "브라질",
+"en": "Brazil",
+"flag": "🇧🇷",
+"lat": -23.5,
+"lon": -46.6,
+"lang": "portuguese",
+"tz": "America/Sao_Paulo",
+"city": "São Paulo",
+"gr": [
+"#009C3B",
+"#002776"
+],
+"match": [
+"Brazil"
+]
+},
+{
+"g": "chile",
+"ko": "칠레",
+"en": "Chile",
+"flag": "🇨🇱",
+"lat": -33.4,
+"lon": -70.6,
+"lang": "spanish",
+"tz": "America/Santiago",
+"city": "Santiago",
+"gr": [
+"#0039A6",
+"#D52B1E"
+],
+"match": [
+"Chile"
+]
+},
+{
+"g": "peru",
+"ko": "페루",
+"en": "Peru",
+"flag": "🇵🇪",
+"lat": -12.0,
+"lon": -77.0,
+"lang": "spanish",
+"tz": "America/Lima",
+"city": "Lima",
+"gr": [
+"#D91023",
+"#5A0A12"
+],
+"match": [
+"Peru"
+]
+},
+{
+"g": "colombia",
+"ko": "콜롬비아",
+"en": "Colombia",
+"flag": "🇨🇴",
+"lat": 4.7,
+"lon": -74.1,
+"lang": "spanish",
+"tz": "America/Bogota",
+"city": "Bogotá",
+"gr": [
+"#CE9F00",
+"#003893"
+],
+"match": [
+"Colombia"
+]
+},
+{
+"g": "uruguay",
+"ko": "우루과이",
+"en": "Uruguay",
+"flag": "🇺🇾",
+"lat": -34.9,
+"lon": -56.2,
+"lang": "spanish",
+"tz": "America/Montevideo",
+"city": "Montevideo",
+"gr": [
+"#0038A8",
+"#2F5DA8"
+],
+"match": [
+"Urugua"
+]
+},
+{
+"g": "bolivia",
+"ko": "볼리비아",
+"en": "Bolivia",
+"flag": "🇧🇴",
+"lat": -16.5,
+"lon": -68.1,
+"lang": "spanish",
+"tz": "America/La_Paz",
+"city": "La Paz",
+"gr": [
+"#007934",
+"#D52B1E"
+],
+"match": [
+"Bolivia"
+]
+},
+{
+"g": "southafrica",
+"ko": "남아프리카공화국",
+"en": "South Africa",
+"flag": "🇿🇦",
+"lat": -26.2,
+"lon": 28.0,
+"lang": "english",
+"tz": "Africa/Johannesburg",
+"city": "Johannesburg",
+"gr": [
+"#007749",
+"#001489"
+],
+"match": [
+"South Africa"
+]
+},
+{
+"g": "nigeria",
+"ko": "나이지리아",
+"en": "Nigeria",
+"flag": "🇳🇬",
+"lat": 6.5,
+"lon": 3.4,
+"lang": "english",
+"tz": "Africa/Lagos",
+"city": "Lagos",
+"gr": [
+"#008751",
+"#0D3B26"
+],
+"match": [
+"Nigeria"
+]
+},
+{
+"g": "kenya",
+"ko": "케냐",
+"en": "Kenya",
+"flag": "🇰🇪",
+"lat": -1.3,
+"lon": 36.8,
+"lang": "english",
+"tz": "Africa/Nairobi",
+"city": "Nairobi",
+"gr": [
+"#006600",
+"#BB0000"
+],
+"match": [
+"Kenya"
+]
+},
+{
+"g": "morocco",
+"ko": "모로코",
+"en": "Morocco",
+"flag": "🇲🇦",
+"lat": 33.6,
+"lon": -7.6,
+"lang": "french",
+"tz": "Africa/Casablanca",
+"city": "Casablanca",
+"gr": [
+"#C1272D",
+"#006233"
+],
+"match": [
+"Morocc"
+]
+},
+{
+"g": "senegal",
+"ko": "세네갈",
+"en": "Senegal",
+"flag": "🇸🇳",
+"lat": 14.7,
+"lon": -17.4,
+"lang": "french",
+"tz": "Africa/Dakar",
+"city": "Dakar",
+"gr": [
+"#00853F",
+"#E31B23"
+],
+"match": [
+"Senegal"
+]
+},
+{
+"g": "madagascar",
+"ko": "마다가스카르",
+"en": "Madagascar",
+"flag": "🇲🇬",
+"lat": -18.9,
+"lon": 47.5,
+"lang": "french",
+"tz": "Indian/Antananarivo",
+"city": "Antananarivo",
+"gr": [
+"#007E3A",
+"#FC3D32"
+],
+"match": [
+"Madagas"
+]
+},
+{
+"g": "portugal",
+"ko": "포르투갈",
+"en": "Portugal",
+"flag": "🇵🇹",
+"lat": 38.7,
+"lon": -9.1,
+"lang": "portuguese",
+"tz": "Europe/Lisbon",
+"city": "Lisbon",
+"gr": [
+"#006600",
+"#FF0000"
+],
+"match": [
+"Portug"
+]
+},
+{
+"g": "spain",
+"ko": "스페인",
+"en": "Spain",
+"flag": "🇪🇸",
+"lat": 40.4,
+"lon": -3.7,
+"lang": "spanish",
+"tz": "Europe/Madrid",
+"city": "Madrid",
+"gr": [
+"#AA151B",
+"#C99A00"
+],
+"match": [
+"Spain",
+"Spanish"
+]
+},
+{
+"g": "france",
+"ko": "프랑스",
+"en": "France",
+"flag": "🇫🇷",
+"lat": 48.9,
+"lon": 2.35,
+"lang": "french",
+"tz": "Europe/Paris",
+"city": "Paris",
+"gr": [
+"#002395",
+"#ED2939"
+],
+"match": [
+"France",
+"French"
+]
+},
+{
+"g": "germany",
+"ko": "독일",
+"en": "Germany",
+"flag": "🇩🇪",
+"lat": 52.5,
+"lon": 13.4,
+"lang": "german",
+"tz": "Europe/Berlin",
+"city": "Berlin",
+"gr": [
+"#1F1F1F",
+"#DD0000"
+],
+"match": [
+"Germany",
+"German"
+]
+},
+{
+"g": "italy",
+"ko": "이탈리아",
+"en": "Italy",
+"flag": "🇮🇹",
+"lat": 41.9,
+"lon": 12.5,
+"lang": "italian",
+"tz": "Europe/Rome",
+"city": "Rome",
+"gr": [
+"#009246",
+"#CE2B37"
+],
+"match": [
+"Ital"
+]
+},
+{
+"g": "turkey",
+"ko": "튀르키예",
+"en": "Türkiye",
+"flag": "🇹🇷",
+"lat": 41.0,
+"lon": 29.0,
+"lang": "turkish",
+"tz": "Europe/Istanbul",
+"city": "Istanbul",
+"gr": [
+"#E30A17",
+"#7A0610"
+],
+"match": [
+"Turkey",
+"Türkiye",
+"Turkish"
+]
+},
+{
+"g": "india",
+"ko": "인도",
+"en": "India",
+"flag": "🇮🇳",
+"lat": 28.6,
+"lon": 77.2,
+"lang": "english",
+"tz": "Asia/Kolkata",
+"city": "New Delhi",
+"gr": [
+"#FF9933",
+"#138808"
+],
+"match": [
+"India"
+]
+},
+{
+"g": "indonesia",
+"ko": "인도네시아",
+"en": "Indonesia",
+"flag": "🇮🇩",
+"lat": -6.2,
+"lon": 106.8,
+"lang": "indonesian",
+"tz": "Asia/Jakarta",
+"city": "Jakarta",
+"gr": [
+"#CE1126",
+"#6E0A14"
+],
+"match": [
+"Indonesia"
+]
+},
+{
+"g": "vietnam",
+"ko": "베트남",
+"en": "Vietnam",
+"flag": "🇻🇳",
+"lat": 21.0,
+"lon": 105.8,
+"lang": "vietnamese",
+"tz": "Asia/Ho_Chi_Minh",
+"city": "Hanoi",
+"gr": [
+"#DA251D",
+"#8A1712"
+],
+"match": [
+"Vietnam"
+]
+},
+{
+"g": "australia",
+"ko": "호주",
+"en": "Australia",
+"flag": "🇦🇺",
+"lat": -33.9,
+"lon": 151.2,
+"lang": "english",
+"tz": "Australia/Sydney",
+"city": "Sydney",
+"gr": [
+"#00008B",
+"#E4002B"
+],
+"match": [
+"Australia"
+]
+},
+{
+"g": "newzealand",
+"ko": "뉴질랜드",
+"en": "New Zealand",
+"flag": "🇳🇿",
+"lat": -36.8,
+"lon": 174.8,
+"lang": "english",
+"tz": "Pacific/Auckland",
+"city": "Auckland",
+"gr": [
+"#012169",
+"#C8102E"
+],
+"match": [
+"New Zealand"
+]
+},
+{
+"g": "canada",
+"ko": "캐나다",
+"en": "Canada",
+"flag": "🇨🇦",
+"lat": 45.4,
+"lon": -75.7,
+"lang": "english",
+"tz": "America/Toronto",
+"city": "Toronto",
+"gr": [
+"#D80621",
+"#7A0312"
+],
+"match": [
+"Canada",
+"Canadian"
+]
+}
+]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "counteralgorithm",
+  "version": "1.0.0",
+  "description": "A recommender that runs backwards. A feed that does the opposite of you, and your GitHub read backwards.",
+  "type": "module",
+  "bin": { "counteralgorithm": "cli/counter.mjs" },
+  "files": ["cli", "engine.mjs"],
+  "scripts": { "test": "node --test", "build": "node tools/build.mjs ." },
+  "engines": { "node": ">=18" },
+  "keywords": ["anti-algorithm", "recommender", "serendipity", "filter-bubble", "feed"],
+  "license": "MIT",
+  "author": "Junik Park"
+}

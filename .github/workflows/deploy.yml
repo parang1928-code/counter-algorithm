@@ -1,0 +1,40 @@
+name: build-and-deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */4 * * *'   # refresh the feed every four hours
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the engine
+        run: node --test
+      - name: Build site and fresh content
+        run: |
+          mkdir -p _site
+          cp index.html engine.mjs config.json logo.svg icon.svg _site/
+          npm install --no-save sharp@0.33.5
+          node -e "const s=require('sharp'); Promise.all([s('logo.svg',{density:144}).png().toFile('_site/logo.png'), s('icon.svg',{density:288}).resize(512,512).png().toFile('_site/icon.png')]).then(()=>console.log('png ok'))"
+          node tools/build.mjs _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

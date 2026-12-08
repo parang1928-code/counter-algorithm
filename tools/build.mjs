@@ -10,7 +10,8 @@ const UA = { 'User-Agent': 'alterithm-build/1.0 (+https://github.com/alterithm)'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url, tries = 3) {
   for (let i = 0; i < tries; i++) {
-    try { const r = await fetch(url, { headers: UA }); if (r.ok) return await r.json(); if (r.status === 429) await sleep(3000 * (i + 1)); }
+    // a stuck request must not stall the whole build: give up after 15 s and try again
+    try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) }); if (r.ok) return await r.json(); if (r.status === 429) await sleep(3000 * (i + 1)); }
     catch { await sleep(1500); }
   }
   return null;
@@ -81,7 +82,8 @@ async function events() {
   }
   // one picture per story: the lead image of the most specific article it links to (not a country page)
   const countryNames = new Set(cfg.countries.flatMap((c) => [c.en, ...(c.match || [])]));
-  const want = [...new Set(out.map((it) => [it.topic, ...it.links].find((t) => t && !countryNames.has(t)) || ''))].filter(Boolean);
+  // only the article the story is filed under: a photo from some other linked page can show the wrong thing
+  const want = [...new Set(out.map((it) => it.topic).filter((t) => t && !countryNames.has(t)))];
   const img = {};
   for (let i = 0; i < want.length; i += 40) {
     const j = await json(`https://en.wikipedia.org/w/api.php?format=json&action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1080&titles=${encodeURIComponent(want.slice(i, i + 40).join('|'))}`); await sleep(300);
@@ -89,7 +91,7 @@ async function events() {
     for (const pg of Object.values(j?.query?.pages || {})) if (pg.thumbnail && !/\.svg/i.test(pg.thumbnail.source) && !/flag|coat_of_arms|logo|map/i.test(pg.thumbnail.source)) { img[pg.title] = pg.thumbnail.source; if (norm[pg.title]) img[norm[pg.title]] = pg.thumbnail.source; }
   }
   return out.map((it, k) => {
-    const key = [it.topic, ...it.links].find((t) => t && img[t]);
+    const key = it.topic && img[it.topic] ? it.topic : null;
     return { id: `e:${it.date}:${k}`, text: it.text, topic: it.topic, cat: it.cat, date: it.date, url: it.sources[0].url, src: it.sources.map((x) => x.name.replace(/''/g, '')).join(', '), img: key ? img[key] : null, countries: countriesOf(it, cfg.countries) };
   });
 }

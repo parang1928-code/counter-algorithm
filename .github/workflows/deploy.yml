@@ -29,9 +29,12 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html engine.mjs config.json logo.svg icon.svg _site/
-          npm install --no-save sharp@0.33.5
-          node -e "const s=require('sharp'); Promise.all([s('logo.svg',{density:144}).png().toFile('_site/logo.png'), s('icon.svg',{density:288}).resize(512,512).png().toFile('_site/icon.png')]).then(()=>console.log('png ok'))"
           node tools/build.mjs _site
+      - name: Share images (never block the deploy)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/png && cd /tmp/png && npm init -y >/dev/null && npm install sharp@0.33.5
+          cd "$GITHUB_WORKSPACE" && node -e "const s=require('/tmp/png/node_modules/sharp'); Promise.all([s('logo.svg',{density:144}).png().toFile('_site/logo.png'), s('icon.svg',{density:288}).resize(512,512).png().toFile('_site/icon.png')]).then(()=>console.log('png ok'))"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

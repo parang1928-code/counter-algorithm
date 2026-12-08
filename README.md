@@ -1,7 +1,7 @@
 <p align="center"><img src="logo.svg" alt="COUNTER∀LGORITHM" width="560"></p>
 
 <p align="center"><b>A feed that does the opposite of you.</b><br>
-<a href="https://parang1928-code.github.io/counteralgorithm">parang1928-code.github.io/counteralgorithm</a></p>
+<a href="https://parang1928-code.github.io/counter-algorithm">parang1928-code.github.io/counter-algorithm</a></p>
 
 Every feed you use watches what holds your attention and gives you more of it. COUNTER∀LGORITHM watches the same signals and runs them backwards.
 
@@ -49,7 +49,7 @@ node --test
 ## For your code: your GitHub, read backwards
 
 ```
-npx github:parang1928-code/counteralgorithm <github-username>
+npx github:parang1928-code/counter-algorithm <github-username>
 ```
 
 ```

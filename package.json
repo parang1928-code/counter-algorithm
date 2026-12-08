@@ -1,9 +1,9 @@
 {
-  "name": "counteralgorithm",
+  "name": "counter-algorithm",
   "version": "1.0.0",
   "description": "A recommender that runs backwards. A feed that does the opposite of you, and your GitHub read backwards.",
   "type": "module",
-  "bin": { "counteralgorithm": "cli/counter.mjs" },
+  "bin": { "counter-algorithm": "cli/counter.mjs" },
   "files": ["cli", "engine.mjs"],
   "scripts": { "test": "node --test", "build": "node tools/build.mjs ." },
   "engines": { "node": ">=18" },

@@ -76,7 +76,6 @@ Every item is openly licensed and credited on the post itself.
 | iNaturalist | photos of living things (research grade, open licences only) | CC0 / CC BY / CC BY-SA |
 | NASA Image and Video Library | space photos and video | public domain |
 | Open-Meteo | live weather | CC BY 4.0 |
-| GDELT | local headlines as links, when summaries are thin | links only |
 
 A GitHub Action rebuilds the content pool every four hours ([`tools/build.mjs`](tools/build.mjs)), so the site is fast and stays static. Stories about killings, attacks and disasters are filtered out. The feed is meant to widen your world, not to frighten you.
 

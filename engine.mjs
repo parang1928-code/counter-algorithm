@@ -99,3 +99,68 @@ export function season(lat, now = new Date()) {
 // ---------- a few things the feed should never be ----------
 // No gore, no disasters dressed up as discovery.
 export const UNWELCOME = /\b(killed|kills|dead|deaths?|massacre|murder\w*|execut\w+|bomb\w*|terror\w*|shooting|suicide|genocide|war crimes?|beheaded|stabbed|raped?|tortur\w+)\b/i;
+
+// ---------- reading what you wrote about yourself ----------
+// You can describe yourself in your own words instead of picking fields. A small multilingual
+// embedding model (run in the browser) turns each sentence into a vector; these functions are the
+// pure part: split, score, decide. Nothing here needs the network.
+
+// sentences and clauses, in any language: a long run-on line still yields its separate interests
+export function sentences(text) {
+  return String(text || '').slice(0, 4000)
+    .split(/(?<=[.!?。！？])\s+|[\n;]+|,\s+|，|、|\s(?:and|but|also|그리고|근데|하지만|또)\s/i)
+    .map((s) => s.trim().replace(/^(?:and|but|also|so|그리고|근데|하지만|또)\s+/i, '')).filter((s) => s.replace(/\s/g, '').length >= 4).slice(0, 60);
+}
+
+const dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+// how much more a sentence matches each field than it matches fields in general
+function zrow(v, fieldVecs) {
+  const r = fieldVecs.map((vs) => Math.max(...vs.map((f) => dot(v, f))));
+  const m = r.reduce((a, b) => a + b, 0) / r.length;
+  const sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) || 1;
+  return r.map((x) => (x - m) / sd);
+}
+
+// Some fields sit near the middle of the space and match everything a little. Reading a few
+// sentences that say nothing measures that pull, so it can be taken off.
+export function hubBias(neutralVecs, fieldVecs) {
+  const zs = neutralVecs.map((v) => zrow(v, fieldVecs));
+  return fieldVecs.map((_, k) => 0.5 * zs.reduce((s, z) => s + z[k], 0) / (zs.length || 1));
+}
+
+// score = the best sentence's z-score for that field, minus the field's pull on nothing.
+// Tested on self-descriptions in Korean and English: the fields a person names land around 2.5-3.5,
+// everything else stays under 2.
+export function readScores(sentenceVecs, fieldVecs, bias = []) {
+  const Z = sentenceVecs.map((v) => zrow(v, fieldVecs));
+  return fieldVecs.map((_, k) => {
+    let best = -Infinity, at = -1;
+    Z.forEach((z, i) => { if (z[k] > best) { best = z[k]; at = i; } });
+    return { score: best - (bias[k] || 0), at };
+  });
+}
+
+// what to cross out for you (2 to 5 fields), and how hard to push away the ones you only brushed against
+export function decide(domains, scores, { strong = 2.0, near = 1.2, min = 2, max = 5 } = {}) {
+  const ranked = domains.map((d, k) => ({ id: d.id, ...scores[k] })).sort((a, b) => b.score - a.score);
+  let loves = ranked.filter((r) => r.score >= strong).slice(0, max);
+  if (loves.length < min) loves = ranked.slice(0, min);
+  const ids = new Set(loves.map((r) => r.id));
+  const pen = {};
+  for (const r of ranked) if (!ids.has(r.id) && r.score >= near) pen[r.id] = +Math.max(0.35, 1 - (r.score - near) * 0.6).toFixed(2);
+  return { loves, pen };
+}
+
+// the instant reading, before the model has loaded: words from each field's description, found in the text
+export function lexicon(text, domains) {
+  const t = String(text || '').toLowerCase(), out = [];
+  for (const d of domains) {
+    const words = [d.en, d.ko, ...(d.about || []).flatMap((a) => a.split(/,\s*|\s+and\s+|\s+or\s+|와\s|과\s/))]
+      .map((w) => w.trim().toLowerCase()).filter((w) => w.length >= 2 && !/^(the|how|why|and|of|in|a|an)\b/.test(w) || /^[가-힣]{2,}$/.test(w));
+    // latin words must stand alone ("ai" is not in "said"); Korean words may carry particles (코딩에, 주식을)
+    const found = (w) => /^[\x00-\x7f]+$/.test(w) ? new RegExp(`(?<![a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z])`).test(t) : t.includes(w);
+    const hits = [...new Set(words.filter((w) => w.length >= 2 && found(w)))];
+    if (hits.length) out.push({ id: d.id, hits, score: hits.length });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}

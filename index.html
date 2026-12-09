@@ -104,6 +104,18 @@ header{position:sticky;top:0;z-index:20;height:58px;padding:0 12px 0 14px;paddin
 .word[aria-pressed=true] svg path{stroke-dashoffset:0}
 .where{margin-top:26px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
 .where select{font:inherit;color:var(--fg);background:#000;border:0;border-bottom:1.5px solid var(--y);padding:4px 0;font-weight:700}
+.me{margin-top:10px;width:100%;min-height:104px;resize:vertical;background:#0d0d0d;color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5}
+.me:focus{outline:none;border-color:var(--y)}
+.me::placeholder{color:#5a5a5a}
+.readrow{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.readbtn{background:var(--y);color:#000;font-weight:850;font-size:15px;padding:10px 18px;border-radius:999px}
+.readbtn[disabled]{background:#1d1d1d;color:#666}
+.rstat{font-size:12.5px;color:var(--dim);line-height:1.5}
+.read .rh{margin-top:16px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.read ul{list-style:none;margin-top:6px}
+.read li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #1a1a1a;font-size:14px;line-height:1.45}
+.read li b{color:var(--p);white-space:nowrap;font-weight:800}
+.read li q{color:var(--mute);quotes:"\201C" "\201D"}
 .go{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,#000 30%)}
 .go button{display:block;width:100%;max-width:438px;margin:0 auto;background:var(--y);color:#000;font-size:17px;font-weight:850;padding:17px;border-radius:999px}
 .go button[disabled]{background:#1d1d1d;color:#666}
@@ -153,7 +165,11 @@ header{position:sticky;top:0;z-index:20;height:58px;padding:0 12px 0 14px;paddin
 
 <section class="sheet" id="sheet"><div class="in">
   <span class="mark"><svg><use href="#mk"/></svg><b class="wm"></b></span>
-  <p class="cmd">Cross out what you love ↓</p>
+  <p class="cmd">Tell it about yourself ↓</p>
+  <textarea class="me" id="me" maxlength="4000" placeholder="Anything. What you do, what you watch, what you can't stop talking about. Any language." aria-describedby="readStat"></textarea>
+  <div class="readrow"><button class="readbtn" id="readMe">Read me</button><span class="rstat" id="readStat">A small AI reads it on this device. Nothing is sent.</span></div>
+  <div class="read" id="readOut" aria-live="polite"></div>
+  <p class="cmd">…or cross out what you love ↓</p>
   <div class="words" id="words"></div>
   <p class="where">You are in <select id="country"></select></p>
   <p class="rule">It does the opposite of you. Like something and it leaves. Stare at it and it drifts away. Scroll past it and it comes back.</p>
@@ -184,7 +200,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<'
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const store = { get(k, d){ try { const v = localStorage.getItem('alt.' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { localStorage.setItem('alt.' + k, JSON.stringify(v)); } catch {} } };
 let D = [], C = [], POOL = null;
-const S = { likes: store.get('likes', []), country: store.get('country', null), pen: store.get('pen', {}), visits: store.get('visits', {}), seen: new Set(store.get('seen', []).slice(-3000)) };
+const S = { likes: store.get('likes', []), country: store.get('country', null), pen: store.get('pen', {}), visits: store.get('visits', {}), aff: store.get('aff', {}), seen: new Set(store.get('seen', []).slice(-3000)) };
 const remember = (id) => { S.seen.add(id); if (S.seen.size % 10 === 0) store.set('seen', [...S.seen].slice(-3000)); };
 
 /* ---------- distance on the map of interests ----------
@@ -198,7 +214,7 @@ let MAXD = 1;
 const RECENT = [];
 const pickDomain = () => {
   const rest = Object.fromEntries(RECENT.map((id, i) => [id, i === RECENT.length - 1 ? 0.02 : 0.25]));
-  const pen = Object.fromEntries(D.map((d) => [d.id, (S.pen[d.id] ?? 1) * (rest[d.id] ?? 1)]));
+  const pen = Object.fromEntries(D.map((d) => [d.id, (S.pen[d.id] ?? 1) * (rest[d.id] ?? 1) * (S.aff[d.id] ?? 1)]));
   const d = E.draw(E.weights(D, S.likes, pen));
   if (d) { RECENT.push(d.id); if (RECENT.length > 4) RECENT.shift(); }
   return d;
@@ -533,6 +549,55 @@ function openSheet(){
   $('words').querySelectorAll('.word').forEach((b) => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); check(); });
   $('country').innerHTML = C.map((c) => `<option value="${c.g}" ${c.g === S.country ? 'selected' : ''}>${c.flag} ${esc(c.en)}</option>`).join('');
   check(); $('sheet').classList.add('on'); document.body.style.overflow = 'hidden';
+  $('me').value = store.get('me', '');
+  $('readMe').onclick = () => readMe(check);
+}
+
+/* ---------- tell it about yourself: an AI reads it, on this device ---------- */
+// sentences that say nothing, to measure which fields match everything a little
+const NEUTRAL = ['hello, nice to meet you', '안녕하세요 반갑습니다', 'I am a person who lives in a city', '저는 평범한 사람이에요', 'today was a normal day'];
+const ME = { loading: null };
+function reader(onp){
+  if (ME.loading) return ME.loading;
+  ME.loading = (async () => {
+    const T = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+    const pipe = await T.pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8',
+      progress_callback: (p) => { if (p.status === 'progress' && /\.onnx$/.test(p.file || '')) onp(p.progress); } });
+    ME.emb = async (arr, pre) => (await pipe(arr.map((t) => pre + t), { pooling: 'mean', normalize: true })).tolist();
+    const flat = await ME.emb(D.flatMap((d) => d.about), 'passage: ');
+    ME.F = D.map((d, i) => [flat[2 * i], flat[2 * i + 1]]);
+    ME.bias = E.hubBias(await ME.emb(NEUTRAL, 'query: '), ME.F);
+  })();
+  ME.loading.catch(() => { ME.loading = null; });
+  return ME.loading;
+}
+function showRead(rows, deep){
+  const name = (id) => D.find((d) => d.id === id)?.en || id;
+  $('readOut').innerHTML = rows.length ? `<p class="rh">${deep ? 'What I read in you' : 'A first look'}</p><ul>${rows.map((r) => `<li><b>${esc(name(r.id))}</b><q>${esc(r.why.length > 90 ? r.why.slice(0, 88) + '…' : r.why)}</q></li>`).join('')}</ul>` : '';
+  const ids = new Set(rows.map((r) => r.id));
+  $('words').querySelectorAll('.word').forEach((b) => b.setAttribute('aria-pressed', ids.has(b.dataset.id)));
+}
+async function readMe(check){
+  const text = $('me').value.trim(), stat = (t) => { $('readStat').textContent = t; };
+  if (text.replace(/\s/g, '').length < 6) { stat('Write a little more: a sentence or two is enough.'); $('me').focus(); return; }
+  store.set('me', text);
+  const quick = E.lexicon(text, D).slice(0, 5);
+  if (quick.length) { showRead(quick.map((q) => ({ id: q.id, why: q.hits.slice(0, 3).join(', ') })), false); check(); }
+  const c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) { stat('Data saver is on, so this is the quick reading. Change anything below.'); return; }
+  $('readMe').disabled = true;
+  try {
+    stat(ME.F ? 'Reading…' : 'Getting the reader ready (about 118 MB, only the first time)…');
+    await reader((p) => stat(`Getting the reader ready… ${Math.round(p)}%`));
+    stat('Reading…');
+    const ss = E.sentences(text);
+    const { loves, pen } = E.decide(D, E.readScores(await ME.emb(ss, 'query: '), ME.F, ME.bias));
+    S.aff = pen; store.set('aff', pen);
+    showRead(loves.map((l) => ({ id: l.id, why: ss[l.at] || '' })), true); check();
+    stat('Read on this device. Change anything below.');
+  } catch (e) {
+    stat(quick.length ? 'The AI reader did not load, so this is the quick reading. Change anything below.' : 'The AI reader did not load. Cross out what you love below instead.');
+  } finally { $('readMe').disabled = false; }
 }
 $('go').onclick = () => {
   S.likes = [...$('words').querySelectorAll('[aria-pressed=true]')].map((b) => b.dataset.id); S.country = $('country').value;

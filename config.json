@@ -7,6 +7,7 @@
 "color": "#E58BA0",
 "x": -0.8,
 "y": 0.7,
+"about": ["psychology, how the mind works, feelings, personality types, MBTI, therapy, why people behave the way they do", "심리학, 마음과 감정, 성격, MBTI, 상담, 사람들이 왜 그렇게 행동하는지"],
 "src": {
 "w": {
 "ko": [
@@ -33,6 +34,7 @@
 "color": "#E3B341",
 "x": -0.6,
 "y": 0.85,
+"about": ["economics, money, investing, stocks, crypto, business, startups, markets and the economy", "경제, 돈, 투자, 주식, 코인, 사업, 창업, 시장과 경제 뉴스"],
 "src": {
 "w": {
 "ko": [
@@ -59,6 +61,7 @@
 "color": "#D9534F",
 "x": -0.95,
 "y": 0.5,
+"about": ["politics, elections, government, laws, policy, debates, current affairs and the news", "정치, 선거, 정부, 법과 정책, 토론, 시사와 뉴스"],
 "src": {
 "w": {
 "ko": [
@@ -83,6 +86,7 @@
 "color": "#58A6FF",
 "x": 0.1,
 "y": 0.85,
+"about": ["technology, AI, programming, coding, computers, smartphones, gadgets, software and startups", "기술, 인공지능, 프로그래밍, 코딩, 컴퓨터, 스마트폰, 전자기기, 소프트웨어, 개발자"],
 "src": {
 "w": {
 "ko": [
@@ -109,6 +113,7 @@
 "color": "#F08CD0",
 "x": -0.75,
 "y": -0.75,
+"about": ["fashion, clothes, outfits, style, makeup, beauty, sneakers and brands", "패션, 옷, 코디, 스타일, 화장, 뷰티, 신발과 브랜드"],
 "src": {
 "w": {
 "ko": [
@@ -133,6 +138,7 @@
 "color": "#3FB950",
 "x": -0.45,
 "y": -0.95,
+"about": ["sports, football, soccer, basketball, baseball, working out, the gym, running and fitness", "스포츠, 축구, 농구, 야구, 운동, 헬스, 달리기, 경기 보기"],
 "src": {
 "w": {
 "ko": [
@@ -157,6 +163,7 @@
 "color": "#BC8CFF",
 "x": -0.85,
 "y": -0.35,
+"about": ["music, songs, K-pop, concerts, bands, playing guitar or piano, listening to playlists", "음악, 노래, 케이팝, 아이돌, 콘서트, 밴드, 기타나 피아노 연주, 플레이리스트"],
 "src": {
 "w": {
 "ko": [
@@ -181,6 +188,7 @@
 "color": "#FF7B72",
 "x": -0.95,
 "y": -0.15,
+"about": ["movies, films, TV series, dramas, documentaries, true crime, Netflix, YouTube, anime, watching shows and streaming", "영화, 드라마, 다큐멘터리, 넷플릭스, 유튜브, 애니메이션, 예능, 시리즈 몰아보기"],
 "src": {
 "w": {
 "ko": [
@@ -203,6 +211,7 @@
 "color": "#F0883E",
 "x": -0.3,
 "y": -0.85,
+"about": ["food, cooking, recipes, restaurants, cafes, baking, eating out and trying new dishes", "음식, 요리, 레시피, 맛집, 카페, 베이킹, 먹방"],
 "src": {
 "w": {
 "ko": [
@@ -227,6 +236,7 @@
 "color": "#39C5CF",
 "x": -0.55,
 "y": -0.5,
+"about": ["travel, trips abroad, flights, hotels, backpacking and exploring new cities", "여행, 해외여행, 비행기, 숙소, 배낭여행, 새로운 도시 탐방"],
 "src": {
 "w": {
 "ko": [
@@ -251,6 +261,7 @@
 "color": "#C9A26B",
 "x": -0.9,
 "y": 0.2,
+"about": ["history, wars, empires, ancient times, historical events and famous people of the past", "역사, 전쟁, 제국, 고대, 역사적 사건과 과거의 인물"],
 "src": {
 "w": {
 "ko": [
@@ -275,6 +286,7 @@
 "color": "#FF9BCE",
 "x": -0.65,
 "y": -0.1,
+"about": ["art, painting, drawing, illustration, museums, galleries, design and photography", "미술, 그림, 드로잉, 일러스트, 미술관, 전시회, 디자인, 사진"],
 "src": {
 "w": {
 "ko": [
@@ -299,6 +311,7 @@
 "color": "#79C0FF",
 "x": 0.25,
 "y": 1.0,
+"about": ["mathematics, numbers, puzzles, logic, proofs, statistics and solving problems", "수학, 숫자, 퍼즐, 논리, 증명, 통계, 문제 풀이"],
 "src": {
 "w": {
 "ko": [
@@ -325,6 +338,7 @@
 "color": "#D2A8FF",
 "x": -0.55,
 "y": 0.55,
+"about": ["languages, linguistics, learning English or Japanese, words, grammar and translation", "언어, 언어학, 영어나 일본어 공부, 단어, 문법, 번역"],
 "src": {
 "w": {
 "ko": [
@@ -349,6 +363,7 @@
 "color": "#E2C08D",
 "x": -0.85,
 "y": 0.05,
+"about": ["mythology, legends, folklore, gods and monsters, fantasy stories", "신화, 전설, 민담, 신과 괴물, 판타지 이야기"],
 "src": {
 "w": {
 "ko": [
@@ -371,6 +386,7 @@
 "color": "#B08800",
 "x": -0.2,
 "y": 0.1,
+"about": ["archaeology, excavations, ancient ruins, fossils of human history, lost civilisations", "고고학, 발굴, 고대 유적, 사라진 문명"],
 "src": {
 "w": {
 "ko": [
@@ -395,6 +411,7 @@
 "color": "#8B949E",
 "x": -0.1,
 "y": -0.4,
+"about": ["architecture, buildings, interiors, houses, cities and urban design", "건축, 건물, 인테리어, 집, 도시 디자인"],
 "src": {
 "w": {
 "ko": [
@@ -419,6 +436,7 @@
 "color": "#FF6E91",
 "x": 0.3,
 "y": 0.4,
+"about": ["medicine, health, diseases, the human body, doctors, hospitals and medical science", "의학, 건강, 질병, 인체, 의사, 병원, 의료"],
 "src": {
 "w": {
 "ko": [
@@ -443,6 +461,7 @@
 "color": "#56D4DD",
 "x": 0.6,
 "y": 0.75,
+"about": ["chemistry, molecules, reactions, materials, the periodic table and lab experiments", "화학, 분자, 화학 반응, 소재, 주기율표, 실험"],
 "src": {
 "w": {
 "ko": [
@@ -467,6 +486,7 @@
 "color": "#9BBF4A",
 "x": 0.45,
 "y": -0.75,
+"about": ["farming, agriculture, crops, gardening the land, rural life and where food comes from", "농업, 농사, 작물, 시골 생활, 먹거리가 어디서 오는지"],
 "src": {
 "w": {
 "ko": [
@@ -491,6 +511,7 @@
 "color": "#D29922",
 "x": -0.15,
 "y": -0.95,
+"about": ["crafts, making things by hand, knitting, woodworking, pottery, DIY", "공예, 손으로 만들기, 뜨개질, 목공, 도자기, DIY"],
 "src": {
 "w": {
 "ko": [
@@ -515,6 +536,7 @@
 "color": "#4AC26B",
 "x": 0.85,
 "y": -0.45,
+"about": ["plants, flowers, trees, houseplants and botany", "식물, 꽃, 나무, 반려식물, 식물학"],
 "src": {
 "i": [
 47126
@@ -528,6 +550,7 @@
 "color": "#C88B5A",
 "x": 0.95,
 "y": -0.2,
+"about": ["fungi, mushrooms, mould and lichens", "균류, 버섯, 곰팡이, 이끼"],
 "src": {
 "i": [
 47170
@@ -541,6 +564,7 @@
 "color": "#5AB4E5",
 "x": 0.65,
 "y": -0.6,
+"about": ["birds, birdwatching, feathers, songbirds and birds of prey", "새, 탐조, 깃털, 새소리, 맹금류"],
 "src": {
 "i": [
 3
@@ -554,6 +578,7 @@
 "color": "#2F81F7",
 "x": 0.95,
 "y": 0.1,
+"about": ["the sea, the ocean, marine life, fish, whales, coral reefs and the deep sea", "바다, 해양 생물, 물고기, 고래, 산호초, 심해"],
 "src": {
 "i": [
 47178,
@@ -569,6 +594,7 @@
 "color": "#A371F7",
 "x": 0.7,
 "y": 0.95,
+"about": ["space, astronomy, planets, stars, galaxies, rockets and the universe", "우주, 천문학, 행성, 별, 은하, 로켓"],
 "src": {
 "n": [
 "nebula",
@@ -589,6 +615,7 @@
 "color": "#3FB9A0",
 "x": 0.9,
 "y": 0.45,
+"about": ["earth science, volcanoes, earthquakes, rocks, weather, climate and geology", "지구과학, 화산, 지진, 암석, 날씨, 기후, 지질학"],
 "src": {
 "n": [
 "volcano",

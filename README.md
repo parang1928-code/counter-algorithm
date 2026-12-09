@@ -42,6 +42,20 @@ pen = like(pen, fields, next);                                    // liked it �
 antipode({ lat: 37.57, lon: 126.98 });                            // → { lat: -37.57, lon: -53.02 }
 ```
 
+### Or just say who you are
+
+Instead of crossing out fields, you can write about yourself, in any language and at any length. A multilingual embedding model ([multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small), 118 MB, cached after the first time) reads it **in your browser**; the text is never sent anywhere.
+
+Plain cosine similarity does not work here: every sentence is about 0.8 similar to every field. So the engine scores each sentence by how much more it matches a field than it matches fields in general (a z-score across fields), keeps the best sentence per field as evidence, and subtracts each field's pull on sentences that say nothing ("hello, nice to meet you"). On self-descriptions in Korean and English the fields a person actually names land at 2.5 to 3.5; the rest stay under 2. Fields you only brushed against are not crossed out, but they are pushed back a little.
+
+```js
+import { sentences, readScores, hubBias, decide, lexicon } from './engine.mjs';
+
+const s = sentences('요즘 AI랑 코딩에 빠짐. I bake on weekends');      // → ['요즘 AI랑 코딩에 빠짐.', 'I bake on weekends']
+const { loves, pen } = decide(fields, readScores(embed(s), fieldVecs, hubBias(embed(neutral), fieldVecs)));
+lexicon(text, fields);                                                 // the instant reading while the model loads
+```
+
 ```
 node --test
 ```

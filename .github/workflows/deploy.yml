@@ -40,4 +40,12 @@ jobs:
         with:
           path: _site
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub sometimes cannot see a just-uploaded artifact yet; wait and try once more
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Retry the deploy
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

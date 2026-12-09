@@ -110,11 +110,13 @@ for (const d of cfg.domains) {
   }
 }
 const ev = await events();
+const T0 = Date.now();
 console.log('events', ev.length, 'with photos', ev.filter((x) => x.img).length);
 for (const c of cfg.countries) {
   const real = ev.filter((x) => x.countries.includes(c.g));
   // fill up with local headlines only when the summaries are thin for that country
-  const local = real.length >= 6 ? [] : await news(c);
+  // GDELT is slow, so it only fills in for countries with almost no summaries, within a 4-minute budget
+  const local = real.length >= 3 || Date.now() - T0 > 240000 ? [] : await news(c);
   const photos = await cityPhotos(c);
   pools.ko.world[c.g] = pools.en.world[c.g] = { items: [...real, ...local], photos };
   console.log('world', c.g, real.length, local.length, photos.length);

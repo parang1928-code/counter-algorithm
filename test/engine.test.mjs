@@ -86,3 +86,35 @@ test('the code anti-feed reads your languages and points the other way', () => {
   for (const f of far) assert.ok(!['typescript', 'javascript'].includes(f.lang.id) && f.away > 0.3, f.lang.en);
   assert.ok(LANGS.every((l) => Math.abs(l.x) <= 1 && Math.abs(l.y) <= 1));
 });
+
+import { sentences, readScores, hubBias, decide, lexicon } from '../engine.mjs';
+
+test('a self-description splits into its separate interests, in Korean and English', () => {
+  assert.deepEqual(sentences('I bake bread, and I watch anime. 축구 좋아함\n주식도 함'), ['I bake bread', 'I watch anime.', '축구 좋아함', '주식도 함']);
+  assert.deepEqual(sentences(''), []);
+  assert.ok(sentences('x'.repeat(10000)).length <= 60);
+});
+
+test('reading picks the fields a sentence points at, and takes off a field that matches everything', () => {
+  // three fields on three axes; a "hub" field sits between all of them
+  const F = [[[1, 0, 0]], [[0, 1, 0]], [[0, 0, 1]], [[0.58, 0.58, 0.58]]];
+  const doms = ['a', 'b', 'c', 'hub'].map((id) => ({ id }));
+  const s = readScores([[1, 0, 0], [0, 0.9, 0.1]], F, hubBias([[0.6, 0.55, 0.58]], F));
+  const { loves, pen } = decide(doms, s, { strong: 1.0, min: 1 });
+  assert.deepEqual(loves.map((l) => l.id).sort(), ['a', 'b']);
+  assert.equal(s[0].at, 0); assert.equal(s[1].at, 1);       // the evidence is the sentence that said it
+  assert.ok(!loves.some((l) => l.id === 'hub'));
+  for (const v of Object.values(pen)) assert.ok(v >= 0.35 && v < 1);
+});
+
+test('decide always gives two to five fields', () => {
+  const doms = D.map((d) => ({ id: d.id }));
+  assert.equal(decide(doms, doms.map(() => ({ score: 0, at: 0 }))).loves.length, 2);
+  assert.equal(decide(doms, doms.map(() => ({ score: 3, at: 0 }))).loves.length, 5);
+});
+
+test('the instant reading finds words, not pieces of words', () => {
+  const ids = lexicon('I said it would rain. 요즘 AI랑 코딩에 빠짐, 주식도 봄', D).map((x) => x.id);
+  assert.ok(ids.includes('tech') && ids.includes('econ'));
+  assert.equal(lexicon('I said it would rain.', D).length, 0);
+});

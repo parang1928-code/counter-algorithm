@@ -1,6 +1,6 @@
 // Builds the feed pool from open sources so the app opens instantly and stays fresh.
 // Runs in GitHub Actions on a schedule. Output: <out>/data/pool-ko.json and pool-en.json
-// Sources: Wikipedia (CC BY-SA), iNaturalist (CC0 / CC BY / CC BY-SA photos only), NASA (public domain), GDELT (headlines + links only).
+// Sources: Wikipedia (CC BY-SA), iNaturalist (CC0 / CC BY / CC BY-SA photos only), NASA (public domain).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parseDay, countriesOf } from './events.mjs';
 
@@ -46,18 +46,6 @@ async function nasa(term) {
       if (type === 'video') { const f = await json(it.href); await sleep(200); vid = (f || []).find((x) => /~mobile\.mp4$/.test(x)) || (f || []).find((x) => /~small\.mp4$/.test(x)) || null; if (!vid) continue; }
       out.push({ id: `a:${m.nasa_id}`, k: 'nasa', title: clip(m.title, 90), text: clip((m.description || '').replace(/<[^>]+>/g, ' '), 300), img: prev.replace(/^http:/, 'https:'), vid: vid && vid.replace(/^http:/, 'https:'), w: 16, h: type === 'video' ? 9 : 12, url: `https://images.nasa.gov/details/${encodeURIComponent(m.nasa_id)}`, src: 'NASA · public domain' });
     }
-  }
-  return out;
-}
-async function news(c) {
-  const j = await json(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(`sourcecountry:${c.g} sourcelang:${c.lang}`)}&mode=artlist&format=json&maxrecords=60&sort=hybridrel&timespan=1d`);
-  await sleep(5500);  // GDELT asks for one request every 5 seconds
-  const seen = new Set(), out = [];
-  for (const a of j?.articles || []) {
-    const t = a.title.replace(/\s+-\s+[^-]{2,40}$/, '').replace(/\s+([,.?!:;])/g, '$1').replace(/\s{2,}/g, ' ').trim();
-    if (t.length < 24 || seen.has(t)) continue; seen.add(t);
-    out.push({ title: t, url: a.url, src: a.domain, at: a.seendate });
-    if (out.length >= 15) break;
   }
   return out;
 }
@@ -110,16 +98,13 @@ for (const d of cfg.domains) {
   }
 }
 const ev = await events();
-const T0 = Date.now();
 console.log('events', ev.length, 'with photos', ev.filter((x) => x.img).length);
 for (const c of cfg.countries) {
   const real = ev.filter((x) => x.countries.includes(c.g));
   // fill up with local headlines only when the summaries are thin for that country
-  // GDELT is slow, so it only fills in for countries with almost no summaries, within a 4-minute budget
-  const local = real.length >= 3 || Date.now() - T0 > 240000 ? [] : await news(c);
   const photos = await cityPhotos(c);
-  pools.ko.world[c.g] = pools.en.world[c.g] = { items: [...real, ...local], photos };
-  console.log('world', c.g, real.length, local.length, photos.length);
+  pools.ko.world[c.g] = pools.en.world[c.g] = { items: real, photos };
+  console.log('world', c.g, real.length, photos.length);
 }
 pools.ko.events = pools.en.events = ev;
 

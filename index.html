@@ -184,7 +184,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<'
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const store = { get(k, d){ try { const v = localStorage.getItem('alt.' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v){ try { localStorage.setItem('alt.' + k, JSON.stringify(v)); } catch {} } };
 let D = [], C = [], POOL = null;
-const S = { likes: store.get('likes', []), country: store.get('country', null), pen: store.get('pen', {}), seen: new Set(store.get('seen', []).slice(-3000)) };
+const S = { likes: store.get('likes', []), country: store.get('country', null), pen: store.get('pen', {}), visits: store.get('visits', {}), seen: new Set(store.get('seen', []).slice(-3000)) };
 const remember = (id) => { S.seen.add(id); if (S.seen.size % 10 === 0) store.set('seen', [...S.seen].slice(-3000)); };
 
 /* ---------- distance on the map of interests ----------
@@ -265,6 +265,7 @@ function topicPost(d, x){
   el.querySelector('.sh').onclick = () => share(x.title);
   const img = el.querySelector('img'); if (img) img.onerror = () => el.remove();
   el._d = d; dwellObs.observe(el);
+  S.visits[d.id] = (S.visits[d.id] || 0) + 1; store.set('visits', S.visits);
   return el;
 }
 
@@ -299,12 +300,12 @@ async function weatherAt(points){
   return (Array.isArray(j) ? j : [j]).map((x) => ({ t: Math.round(x.current.temperature_2m), day: !!x.current.is_day, code: x.current.weather_code, off: x.utc_offset_seconds, tz: x.timezone }));
 }
 const timeAt = (off) => new Date(Date.now() + off * 1000).toISOString().slice(11, 16);
-function cardPost({ av, who, sub, tag, bg, big, bigSmall, h3, from, url, shareText }){
+function cardPost({ av, who, sub, tag, bg, big, bigSmall, h3, from, url, shareText, shareImg }){
   const el = document.createElement('article'); el.className = 'post';
   el.innerHTML = `<div class="ph"><span class="av" style="--c:#fff;font-family:var(--sans);font-size:19px">${av}</span><div class="who"><b>${esc(who)}</b><small>${esc(sub)}</small></div>${tag ? `<span class="far">${esc(tag)}</span>` : ''}</div>
     <div class="np"><div class="photo" style="${bg}"></div><div class="in"><div class="clock">${big}<small>${esc(bigSmall)}</small></div><div><h3 class="sum">${esc(h3)}</h3><p class="from">${esc(from)}</p></div></div></div>
     <div class="pa"><button class="ib sh" aria-label="Share">${I.share}</button><span class="sp"></span>${url ? `<a class="ib" href="${url}" target="_blank" rel="noopener" aria-label="Open source">${I.open}</a>` : ''}</div>`;
-  el.querySelector('.sh').onclick = () => share(shareText || h3);
+  el.querySelector('.sh').onclick = () => shareImg ? shareImage(shareImg, shareText || h3) : share(shareText || h3);
   return el;
 }
 const grad = (a, b) => `background:radial-gradient(120% 80% at 20% 10%,${a},transparent 60%),radial-gradient(120% 90% at 90% 100%,${b},transparent 55%),#070708;filter:none`;
@@ -320,14 +321,18 @@ async function antipodePost(){
       getJSON(`https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&generator=geosearch&ggscoord=${a.lat}|${a.lon}&ggsradius=10000&ggslimit=5&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=1080`).catch(() => null),
     ]);
     const pg = Object.values(geo?.query?.pages || {}).find((p) => p.thumbnail) || Object.values(geo?.query?.pages || {})[0];
-    const place = pg ? pg.title : 'Open water';
+    // over the ocean, say how far the nearest city is, which makes the open water feel real
+    const nearC = C.reduce((m, c) => (E.km(a, c) < E.km(a, m) ? c : m), C[0]);
+    const off = `${E.km(a, nearC).toLocaleString('en-US')} km off ${nearC.city} ${nearC.flag}`;
+    const place = pg ? pg.title : 'Open ocean';
     const [w, icon] = WX(there.code);
     return cardPost({ av: '⊕', who: 'Your antipode', sub: `${Math.abs(a.lat).toFixed(2)}°${a.lat < 0 ? 'S' : 'N'} ${Math.abs(a.lon).toFixed(2)}°${a.lon < 0 ? 'W' : 'E'}`, tag: '20,015 KM',
       bg: pg?.thumbnail ? `background-image:url('${pg.thumbnail.source}')` : grad(there.day ? '#0b6fa8' : '#151a55', '#03263b'),
       big: `${timeAt(there.off)}`, bigSmall: `${there.day ? 'Daytime' : 'Night'} · ${E.season(a.lat)} · ${there.t}°C ${icon}`,
-      h3: `Dig straight down from ${h.city} and you come out here: ${place}. It is ${there.day ? 'day' : 'night'} and ${there.t}°C. At home it is ${me.t}°C.`,
+      h3: `Dig straight down from ${h.city} and you come out here: ${pg ? place : `open ocean, ${off}`}. It is ${there.day ? 'day' : 'night'} and ${there.t}°C. At home it is ${me.t}°C.`,
       from: `Weather: Open-Meteo (CC BY 4.0)${pg ? ' · Place: Wikipedia (CC BY-SA)' : ''}`, url: pg?.fullurl || `https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=6/${a.lat}/${a.lon}`,
-      shareText: `The opposite side of the Earth from ${h.city}: ${place}` });
+      shareText: `Dig straight down from ${h.city} and you come out here: ${place}`,
+      shareImg: () => antipodeCard({ city: h.city, place, sub: pg ? '' : off, a, there, me, photo: pg?.thumbnail?.source }) });
   } catch { return null; }
 }
 
@@ -354,7 +359,7 @@ async function onThisDayPost(){
   if (!OTD) {
     const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
     const pre = POOL?.onthisday?.[`${mm}-${dd}`];
-    try { OTD = pre || (await getJSON(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`)).events; } catch { OTD = []; }
+    try { OTD = pre || (await getJSON(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`)).events || []; } catch { OTD = []; }
     OTD = OTD.filter((e) => !E.UNWELCOME.test(e.text) && e.pages?.some((p) => p.thumbnail)).sort((a, b) => a.year - b.year);
   }
   const e = OTD.find((x) => !S.seen.has('d:' + x.year + x.text.slice(0, 20)));
@@ -364,6 +369,89 @@ async function onThisDayPost(){
   return cardPost({ av: '⧗', who: 'Same day, another century', sub: `${ago.toLocaleString()} years ago`, tag: `${e.year}`,
     bg: `background-image:url('${p.thumbnail.source}')`, big: `${e.year}`, bigSmall: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) + `, ${ago.toLocaleString()} years ago`,
     h3: e.text, from: 'Wikipedia · On this day (CC BY-SA)', url: p.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(p.title)}` });
+}
+
+/* ---------- share cards: a picture people want to post ---------- */
+const W = 1080, H = 1350, SITE = 'parang1928-code.github.io/counter-algorithm';
+const F = (w, px) => `${w} ${px}px "Pretendard Variable", Pretendard, system-ui, sans-serif`;
+function canvas(){ const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; }
+function mark(x, cx, cy, r){ x.save(); x.strokeStyle = '#FFE800'; x.lineWidth = r * 0.2; x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.stroke(); x.beginPath(); x.moveTo(cx - r * .52, cy - r * .62); x.lineTo(cx, cy + r * .68); x.lineTo(cx + r * .52, cy - r * .62); x.moveTo(cx - r * .34, cy - r * .18); x.lineTo(cx + r * .34, cy - r * .18); x.stroke(); x.restore(); }
+function brand(x){ mark(x, 112, 112, 34); x.fillStyle = '#F5F5F5'; x.font = F(850, 38); x.fillText('COUNTER', 166, 126); const w = x.measureText('COUNTER').width; x.fillStyle = '#FFE800'; x.fillText('∀', 166 + w, 126); const w2 = x.measureText('∀').width; x.fillStyle = '#F5F5F5'; x.fillText('LGORITHM', 166 + w + w2, 126); }
+function footer(x, line){ x.fillStyle = '#737373'; x.font = F(600, 28); x.fillText(line, 78, H - 120); x.fillStyle = '#A8A8A8'; x.fillText(SITE, 78, H - 76); }
+function strike(x, x0, y, w){ x.save(); x.strokeStyle = '#FF48B0'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0 - 6, y + 4); x.bezierCurveTo(x0 + w * .3, y - 8, x0 + w * .6, y + 14, x0 + w + 6, y - 2); x.stroke(); x.restore(); }
+const toBlob = (c) => new Promise((r) => c.toBlob(r, 'image/png'));
+const loadImg = (src) => new Promise((r) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+
+// "I crossed out X, Y, Z. The algorithm sent me to ___." The anti-profile
+async function profileCard(){
+  await document.fonts.ready;
+  const [c, x] = canvas(); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * .85, H * .2, 0, W * .85, H * .2, 700); g.addColorStop(0, 'rgba(255,72,176,.28)'); g.addColorStop(1, 'rgba(255,72,176,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const g2 = x.createRadialGradient(W * .1, H * .95, 0, W * .1, H * .95, 700); g2.addColorStop(0, 'rgba(92,242,196,.22)'); g2.addColorStop(1, 'rgba(92,242,196,0)'); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+  brand(x);
+  x.fillStyle = '#A8A8A8'; x.font = F(700, 34); x.fillText('I crossed out', 78, 262);
+  let y = 352; x.font = F(850, 84);
+  for (const d of loved().slice(0, 4)) { x.fillStyle = '#4a4a4a'; x.fillText(d.en, 78, y); strike(x, 78, y - 28, x.measureText(d.en).width); y += 96; }
+  y += 40;
+  const seen = D.filter((d) => S.visits[d.id] && !S.likes.includes(d.id));
+  const far = (seen.length ? seen : D.filter((d) => !S.likes.includes(d.id))).reduce((m, d) => (near(d) > near(m) ? d : m));
+  const pct = Math.max(1, Math.round((near(far) / MAXD) * 100));
+  x.fillStyle = '#A8A8A8'; x.font = F(700, 34); x.fillText('so the algorithm sent me to', 78, y); y += 118;
+  x.fillStyle = '#FFE800'; x.font = F(850, far.en.length > 11 ? 104 : 128); x.fillText(far.en, 74, y); y += 40;
+  // the distance sticker, a little crooked
+  x.save(); x.translate(80, y + 34); x.rotate(-0.035); x.fillStyle = '#FFE800'; const t = `${pct}% AWAY`; x.font = F(850, 38); const tw = x.measureText(t).width; x.beginPath(); x.roundRect(0, -42, tw + 44, 62, 31); x.fill(); x.fillStyle = '#000'; x.fillText(t, 22, 2); x.restore();
+  const f = farthest()[0];
+  if (f) { x.fillStyle = '#F5F5F5'; x.font = F(700, 40); x.fillText(`and to ${f.c.city}, ${f.k.toLocaleString('en-US')} km from home ${f.c.flag}`, 78, y + 150); }
+  footer(x, 'A feed that does the opposite of you.');
+  return toBlob(c);
+}
+
+// "Dig straight down from Seoul and you come out here"
+async function antipodeCard({ city, place, sub, a, there, me, photo }){
+  await document.fonts.ready;
+  const [c, x] = canvas(); x.fillStyle = '#050816'; x.fillRect(0, 0, W, H);
+  const img = photo ? await loadImg(photo) : null;
+  if (img) { const k = Math.max(W / img.width, H / img.height); x.globalAlpha = .45; x.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); x.globalAlpha = 1; }
+  else { const g = x.createRadialGradient(W / 2, H * .62, 0, W / 2, H * .62, 760); g.addColorStop(0, there.day ? '#0b6fa8' : '#1b2a7a'); g.addColorStop(1, '#050816'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  // the line straight through the planet
+  x.save(); x.strokeStyle = 'rgba(255,232,0,.85)'; x.setLineDash([4, 18]); x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(W - 150, 220); x.lineTo(W - 150, 700); x.stroke(); x.restore();
+  x.fillStyle = '#FFE800'; x.beginPath(); x.arc(W - 150, 214, 16, 0, 6.2832); x.fill(); x.beginPath(); x.arc(W - 150, 712, 16, 0, 6.2832); x.fill();
+  brand(x);
+  x.fillStyle = '#F5F5F5'; x.font = F(700, 40); x.fillText(`Dig straight down from ${city}`, 78, 300);
+  x.fillStyle = '#A8A8A8'; x.fillText('and you come out at', 78, 356);
+  x.fillStyle = '#FFE800'; x.font = F(850, place.length > 14 ? 92 : 120); x.fillText(place, 74, 500);
+  if (sub) { x.fillStyle = '#F5F5F5'; x.font = F(700, 44); x.fillText(sub, 78, 572); }
+  x.fillStyle = '#F5F5F5'; x.font = F(850, 170); x.fillText(`${there.t}°`, 74, 760);
+  x.font = F(700, 40); x.fillText(`${there.day ? 'Daytime' : 'Night'} there, ${E.season(a.lat)}.  Home: ${me.t}°`, 78, 836);
+  x.fillStyle = '#A8A8A8'; x.font = F(600, 34); x.fillText(`${Math.abs(a.lat).toFixed(2)}°${a.lat < 0 ? 'S' : 'N'}  ${Math.abs(a.lon).toFixed(2)}°${a.lon < 0 ? 'W' : 'E'}  ·  20,015 km through the Earth`, 78, 900);
+  footer(x, 'Where is yours?');
+  return toBlob(c);
+}
+
+// send the picture where the platform allows it, otherwise save it and copy the link
+async function shareImage(make, text){
+  const url = location.href.split(/[?#]/)[0];
+  try {
+    const blob = await make(), file = new File([blob], 'counter-algorithm.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text: `${text} — ${url}` });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'counter-algorithm.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    try { await navigator.clipboard.writeText(`${text} — ${url}`); } catch {}
+    toast('Image saved, caption copied ✌');
+  } catch (e) { if (e.name !== 'AbortError') share(text); }
+}
+
+// shown once in the feed, after you have seen enough to have a profile
+let profileShown = false;
+async function profilePost(){
+  if (profileShown) return null; profileShown = true;
+  const blob = await profileCard(), src = URL.createObjectURL(blob);
+  const el = document.createElement('article'); el.className = 'post';
+  el.innerHTML = `<div class="ph"><span class="av" style="--c:#FFE800">∀</span><div class="who"><b>Your anti-profile</b><small>What you crossed out, and where it sent you</small></div></div>
+    <div class="pm" style="aspect-ratio:4/5"><img src="${src}" alt="Your anti-profile card"></div>
+    <div class="pa"><button class="ib sh" aria-label="Share your anti-profile">${I.share}</button><span class="sp"></span><button class="tr ib" id="shareMe">Share it</button></div>`;
+  const go = () => shareImage(profileCard, `I crossed out ${loved().map((d) => d.en).join(', ')}. The algorithm sent me somewhere else.`);
+  el.querySelector('.sh').onclick = go; el.querySelector('#shareMe').onclick = go;
+  return el;
 }
 
 async function share(title){
@@ -381,7 +469,7 @@ async function more(n = 4){
   const holders = Array.from({ length: n }, () => feed.appendChild(skel()));
   await Promise.all(holders.map(async (h) => {
     count++;
-    let el = count % 5 === 0 ? worldPost() : count === 3 ? await antipodePost() : count % 9 === 7 ? await weatherPost() : count % 9 === 2 && count > 3 ? await onThisDayPost() : null;
+    let el = count % 5 === 0 ? worldPost() : count === 3 ? await antipodePost() : count === 7 ? await profilePost() : count % 9 === 7 ? await weatherPost() : count % 9 === 2 && count > 3 ? await onThisDayPost() : null;
     for (let i = 0; i < 3 && !el; i++) { const d = pickDomain(); const x = await nextItem(d); if (x) el = topicPost(d, x); }
     if (el) { h.replaceWith(el); const v = el.querySelector('video'); if (v) vio.observe(v); } else h.remove();
   }));
